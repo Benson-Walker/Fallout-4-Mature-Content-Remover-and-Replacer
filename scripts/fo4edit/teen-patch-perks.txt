@@ -4,9 +4,10 @@
 # New names/descriptions: yours to choose (like the drink names).
 #
 # Cannibal (all ranks): strip its effects, so the eating option never appears.
-#   <CannibalRank1 editor id> | strip | <your name> | <your description>
-#   <CannibalRank2 editor id> | strip | - | -
-#   <CannibalRank3 editor id> | strip | - | -
+# Names chosen (decision 14), exact spelling: Impossible Antics | How'd you even get this? YOU CANT!
+#   <CannibalRank1 editor id> | strip | Impossible Antics | How'd you even get this? YOU CANT!
+#   <CannibalRank2 editor id> | strip | Impossible Antics | How'd you even get this? YOU CANT!
+#   <CannibalRank3 editor id> | strip | Impossible Antics | How'd you even get this? YOU CANT!
 #
 # Bloody Mess (all ranks): keep the damage bonus, replace the gory description.
 #   <BloodyMessRank1 editor id> | keep | <your name or -> | <your description>
