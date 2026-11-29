@@ -29,11 +29,10 @@ be added to an existing save, so a version 1 playthrough carries on into version
 | What | How |
 |---|---|
 | Combat gore, blood, blood on screen | `Set-TeenProfileGore.ps1` (profile INI) + NO BLOOD (M002) + No Wounds on Player Body (M003) |
-| Kill cameras | VATS Tweaks (M007) |
-| Gore props (two common ones) | Remove Meat Bag… (M004) |
-| Settlement stains | AnnoyingObjects (M006), non-DLC version |
-| Suggestive posters / magazines | 2287 Billboards and Posters (M012), Alternative Magazine Covers (M013), after an image check |
-| Base-game swearing (voice + text) | Fallout 4 Language Filter (M008) |
+| Kill cameras | 1st Person No Cinematics or Slowmo VATS (M018), slow motion kept; VATS Tweaks (M007) as fallback |
+| Gore props (two common ones) | Remove Meat Bag… (M004): on hold, compared with our gore script after the survey |
+| Suggestive posters / magazines | Image review first; then 2287 (M012) / Alternative Magazine Covers (M013), or our own texture blanks |
+| Base-game swearing (voice + text) | Fallout 4 Language Filter (M008), Medium level if offered |
 
 **Teen Patch, version 1 parts** (our scripts, built for the v1 load order):
 
