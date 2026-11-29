@@ -15,6 +15,7 @@ is their test. Neither script starts the game.
 | `TeenPatch_NoSmoking.pas` + `teen-patch-smoking.txt` | DRAFT: blocks smoking animations, switches off smoking markers/furniture outside merged meshes | `TeenPatch.esp` only |
 | `TeenPatch_Gore.pas` + `teen-patch-gore.txt` | DRAFT: switches off placed gore outside merged meshes (skips anything something else points at) | `TeenPatch.esp` only |
 | `TeenPatch_Outfits.pas` + `teen-patch-outfits.txt` | DRAFT: swaps revealing clothing for modest vanilla clothing in outfits, leveled lists, characters, containers and placed copies | `TeenPatch.esp` only |
+| `TeenPatch_Undergarments.pas` + `teen-patch-undergarments.txt` | DRAFT: skins (unclothed bodies) use the white undergarment models (decision 20) | `TeenPatch.esp` only (one new addon record per skin) |
 | `TeenPatch_Survey.pas` | Read-only survey: sizes the gore, outfits, smoking, perks and dialogue jobs | `TeenSurvey_summary.txt` (**counts only, spoiler-free**) + `TeenSurvey_*.csv` detail files (**spoilers**: move to `spoilers/scans/` unopened). Changes nothing |
 
 ## How to run (on the PC, through MO2's Teen profile)

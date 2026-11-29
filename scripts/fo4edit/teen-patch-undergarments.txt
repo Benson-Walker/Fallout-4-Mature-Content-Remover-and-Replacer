@@ -1,0 +1,8 @@
+# Teen Patch: white undergarments (decision 20, DRAFT). Read by TeenPatch_Undergarments.pas.
+# One skin per line, fields separated by |:
+#   <skin ARMO> | <its torso ARMA> | <garment ARMA to copy> | <male model> | <female model>
+# Records as form:<plugin>:<6-digit id> from TeenSurvey_skins.csv; models from
+# build_undergarments.py (teen-undergarments-models.txt). Adult, child and (if needed)
+# non-feral ghoul skins each get a line. Feral ghouls: none.
+# Adult skin (SkinNaked is form:Fallout4.esm:000D64 per community docs; confirm in the survey):
+#   form:Fallout4.esm:000D64 | form:Fallout4.esm:<NakedTorso> | form:Fallout4.esm:<garment addon> | Meshes\TeenPatch\Undergarments\male.nif | Meshes\TeenPatch\Undergarments\female.nif

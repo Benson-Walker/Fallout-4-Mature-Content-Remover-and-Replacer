@@ -4,7 +4,7 @@
   Writes into FO4Edit's "Edit Scripts" folder:
     TeenSurvey_summary.txt   COUNTS ONLY - spoiler-free, fine to read.
     TeenSurvey_gore_objects.csv, TeenSurvey_gore_refs.csv,
-    TeenSurvey_outfits.csv, TeenSurvey_smoking.csv, TeenSurvey_perks.csv,
+    TeenSurvey_outfits.csv, TeenSurvey_smoking.csv, TeenSurvey_perks.csv, TeenSurvey_skins.csv,
     TeenSurvey_flirt.csv
       DETAIL - names places and lines: move them to the project's
       spoilers/scans/ without opening them.
@@ -17,6 +17,8 @@
        outfits use it (the list to review for revealing ones).
     3. Smoking: idle animations, markers and furniture that look like smoking.
     4. Perks: Cannibal, Lover's Embrace, Bloody Mess, Party Boy/Girl.
+    4b. Skins (what an unclothed body looks like) and their torso parts: adult,
+       child, ghoul - for the white undergarments (decision 20).
     5. Dialogue: total lines and words (size of the read and the muting job),
        and player options whose prompt says "flirt".
 
@@ -34,10 +36,10 @@ const
   SMOKE_WORDS = 'smok|cigar|cigarette|tobacco';
 
 var
-  goreObj, goreRefs, outfits, smoking, perks, flirt, summary: TStringList;
+  goreObj, goreRefs, outfits, smoking, perks, flirt, skins, summary: TStringList;
   scannedCells, precombined, armoKeys, armoCounts: TStringList;
   nGoreObj, nGoreRefs, nInPre, nNotPre, nAlreadyOff: Integer;
-  nInfo, nLines, nWords, nFlirt, nSmoke, nPerk: Integer;
+  nInfo, nLines, nWords, nFlirt, nSmoke, nPerk, nSkin: Integer;
 
 { ---------- helpers ---------- }
 
@@ -294,6 +296,7 @@ begin
   smoking := TStringList.Create;   smoking.Add('sig,id,editor_id,name,referenced_by');
   perks := TStringList.Create;     perks.Add('sig,id,editor_id,name,referenced_by');
   flirt := TStringList.Create;     flirt.Add('info_id,topic_editor_id,prompt');
+  skins := TStringList.Create;     skins.Add('sig,id,editor_id,name,referenced_by');
   summary := TStringList.Create;
   scannedCells := TStringList.Create; scannedCells.Sorted := True;
   precombined := TStringList.Create;  precombined.Sorted := True;
@@ -310,6 +313,8 @@ begin
     nSmoke := nSmoke + ScanByName(f, 'IDLM', SMOKE_WORDS, smoking);
     nSmoke := nSmoke + ScanByName(f, 'FURN', SMOKE_WORDS, smoking);
     nPerk := nPerk + ScanByName(f, 'PERK', 'cannibal|lover|bloody mess|bloodymess|party boy|party girl|partyboy|partygirl', perks);
+    nSkin := nSkin + ScanByName(f, 'ARMO', 'skinnaked|skin naked|nakedskin|skinchild|skinghoul', skins);
+    nSkin := nSkin + ScanByName(f, 'ARMA', 'nakedtorso|naked torso|nakedbody|childbody|ghoulbody', skins);
     ScanDialogue(f);
   end;
 
@@ -331,6 +336,8 @@ begin
   summary.Add('SMOKING');
   summary.Add('  Animations / markers / furniture:  ' + IntToStr(nSmoke));
   summary.Add('');
+  summary.Add('UNCLOTHED-BODY SKINS AND THEIR TORSO PARTS: ' + IntToStr(nSkin));
+  summary.Add('');
   summary.Add('PERKS FOUND (Cannibal, Lover''s Embrace, Bloody Mess, Party Boy/Girl): ' + IntToStr(nPerk));
   summary.Add('');
   summary.Add('DIALOGUE');
@@ -350,10 +357,11 @@ begin
   Save(smoking, 'TeenSurvey_smoking.csv');
   Save(perks, 'TeenSurvey_perks.csv');
   Save(flirt, 'TeenSurvey_flirt.csv');
+  Save(skins, 'TeenSurvey_skins.csv');
   for i := 0 to summary.Count - 1 do AddMessage(summary[i]);
   AddMessage('Detail files: move TeenSurvey_*.csv to spoilers/scans/ without opening them.');
 
-  goreObj.Free; goreRefs.Free; outfits.Free; smoking.Free; perks.Free; flirt.Free;
+  goreObj.Free; goreRefs.Free; outfits.Free; smoking.Free; perks.Free; flirt.Free; skins.Free;
   summary.Free; scannedCells.Free; precombined.Free; armoKeys.Free; armoCounts.Free;
   Result := 0;
 end;

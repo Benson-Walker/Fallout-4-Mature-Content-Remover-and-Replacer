@@ -65,6 +65,13 @@ def parse(data):
     }
 
 
+def with_diffuse(data, texture):
+    """Same material with a different diffuse texture path; every other byte kept."""
+    info = parse(data)
+    s, e = info["diffuse_span"]
+    return bytes(data[:s]) + encode_string(texture) + bytes(data[e:])
+
+
 def make_invisible(data, invisible_texture):
     """Same material, but alpha-tested away: alpha 0, alpha test on (ref 255) and a fully
     transparent diffuse texture. Every other field (normal map etc.) is kept as it was."""

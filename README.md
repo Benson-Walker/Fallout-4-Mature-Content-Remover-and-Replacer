@@ -6,7 +6,7 @@ A tool for removing most mature content in Fallout 4 with the goal of bringing i
 
 Have you ever wanted to play Fallout 4 but don't want to deal with all of the messy gore, frequent language, and sexual themes?
 
-Use this tool to remove and/or replace most of the Mature content in Fallout 4. It removes gore bags/piles, removes profanity (strong and mild) from subtitles and uses some basic muting for vocal lines, cleans up disturbing items from super mutant and raider camps. It replaces revealing and/or skimpy outfits on NPCs with existing modest outfits. Gory and/or Violent or innapropriate animations in perk animations and tutorials are removed. Some perks are taken out of play: the Cannibal perk is renamed "Impossible Antics", does nothing, and can't be picked, and Lover's Embrace can't be earned. Bloody Mess and Party Boy/Girl stay as they are (with gore off, nobody visibly explodes). "Chems" are kept as well as all addiction mechanics, but Alcohol and Tobacco products are renamed (drunk effects and alcohol addiction stay; the bottles and packs keep their original look). Smoking animations are removed where possible from characters. Romance and Flirting options in dialogue and most questlines tied to Romance is hidden. Cannibalism is removed, as well as VATS Kill Cameras and blood spatter, dismemberment, and exploding heads/limbs. Inneudo in dialogue is removed as much as possible, but some dialogue might slip past the filters.
+Use this tool to remove and/or replace most of the Mature content in Fallout 4. It removes gore bags/piles and other gore decorations (switched off, or made invisible where they're baked into the scenery), turns off blood spatter, dismemberment, exploding heads/limbs and VATS Kill Cameras, and cleans up disturbing items from super mutant and raider camps. It removes profanity (strong and mild) from subtitles and mutes it in vocal lines, along with slurs and sexual lines. Romance and Flirting options in dialogue and most questlines tied to Romance are hidden, and Inneudo in dialogue is removed as much as possible, but some dialogue might slip past the filters. Revealing and/or skimpy outfits on NPCs are replaced with existing modest outfits, and when clothes are looted or traded away, bodies show plain white undergarments instead of underwear. Gory and/or Violent or innapropriate animations in perk animations and tutorial videos are removed. Some perks are taken out of play: the Cannibal perk is renamed "Impossible Antics", does nothing, and can't be picked, and Lover's Embrace can't be earned. Bloody Mess and Party Boy/Girl stay as they are (with gore off, nobody visibly explodes). "Chems" are kept as well as all addiction mechanics, but Alcohol and Tobacco products are renamed (drunk effects and alcohol addiction stay; the bottles and packs keep their original look). Smoking animations are removed where possible from characters. A pre-launch check makes sure the game only ever starts with everything in place, and your saves are backed up before every session.
 
 
 # THIS IS A VERY ROUGH FIRST VERSION AND IS LARGELY INCOMPLETE. SOME CONTENT MAY SLIP PAST THE FILTERS. PLEASE USE AT YOUR OWN RISK!!!
@@ -27,11 +27,17 @@ Use with Mod Organizer 2!
 
 - **Version 1 covers the base game + the Wasteland, Contraptions and Vault-Tec Workshop add-ons.**
   Automatron, Far Harbor and Nuka-World come in later versions; until then, don't install them.
-- **Nothing has been run in the game yet.** The FO4Edit and PowerShell scripts are written and
-  structure-checked; the Python parts (text scanner, voice muting) have passing tests on sample data.
-  The first real runs happen on a Windows PC. See [`docs/10-pc-test-plan.md`](docs/10-pc-test-plan.md).
+- **All of version 1's tools are written. Nothing has been run in the game yet.**
+
+  | Part | State |
+  |---|---|
+  | Text scanner, voice muting, gore material blanking, white undergarments, image review (Python) | Built; **53 tests passing** on sample data and a real Fallout 4 material file |
+  | Teen Patch scripts (FO4Edit): renames, subtitles, hidden dialogue, perks, smoking, outfits, gore, undergarments, survey, text export | Written and structure-checked; first real run on a Windows PC |
+  | Windows scripts (PowerShell): inspection, backups, baseline, profile settings, image export, pre-launch check | Written and reviewed; first real run on a Windows PC |
+
+  The first runs happen on a Windows PC; see [`docs/10-pc-test-plan.md`](docs/10-pc-test-plan.md).
 - **Start the game only through `scripts/windows/Start-TeenFallout4.ps1 -Launch`.** It checks the whole
-  setup against the audited state and refuses to start if anything differs.
+  setup against the audited state, backs up your saves, and refuses to start if anything differs.
 - The scanner's word lists aren't published here. See [`scripts/textscan/README.md`](scripts/textscan/README.md).
 
 ## How it all works
@@ -45,9 +51,10 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
 |---|---|---|
 | Profile settings | Two lines in the Teen profile's INI (`Set-TeenProfileGore.ps1`) | Turns off dismemberment, combat blood and blood on the screen |
 | External mods | The [recommended mods](#current-status), each reviewed in `reviews/` | Kill cameras, base-game swearing (voice + text), wound marks, leftover blood |
-| **Teen Patch** (`TeenPatch.esp`) | One plugin, built by our FO4Edit scripts in `scripts/fo4edit/` | Renames alcohol and tobacco; subtitles with muted words as `--`; hides flirt and romance options; locks and empties the Cannibal perk; blocks smoking animations; swaps revealing clothing for modest clothing already in the game; switches off placed gore |
+| **Teen Patch** (`TeenPatch.esp`) | One plugin, built by our FO4Edit scripts in `scripts/fo4edit/` | Renames alcohol and tobacco; subtitles with muted words as `--`; hides flirt and romance options; locks and empties the Cannibal perk; blocks smoking animations; swaps revealing clothing for modest clothing already in the game; switches off placed gore; points the game's "skins" (unclothed bodies) at the white undergarments |
 | **Teen Voice Mutes** | Loose voice files, built by `scripts/voicemute/` | The same voice lines with a silent window where a swear, slur or sexual word was. Lip-sync and length unchanged |
 | **Teen Gore Blanks** | Loose material files, built by `scripts/gore/` | Gore materials made invisible at their original paths. This also reaches gore baked into the game's merged scenery meshes |
+| **Teen Undergarments** | White copies of an existing garment (model, material, texture), built by `scripts/undergarments/` | What an unclothed body looks like after looting or trading: plain white undergarments instead of painted-on underwear (adults, children, non-feral ghouls) |
 
 ### The pipeline
 
@@ -63,6 +70,7 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
  4. BUILD                  FO4Edit scripts -> TeenPatch.esp
                            voicemute.py    -> Teen Voice Mutes
                            gore_blank.py   -> Teen Gore Blanks
+                           build_undergarments.py -> Teen Undergarments
  5. CHECK (offline)        LOOT, FO4Edit conflicts, re-scan with everything on,
                            baseline = original game unchanged
  6. REMAINING LIST         what's still there, by type and place (no spoilers),
@@ -88,7 +96,7 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
   session, and `Backup-TeenMods.ps1` copies the Teen Patch, the other Teen mods and the profile
   before each build session. The scripts only ever add to `TeenPatch.esp` (never recreate or
   wipe it), and the patch can be rebuilt from the scripts and lists in this repo.
-- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 45 tests, passing). The FO4Edit and
+- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 53 tests, passing). The FO4Edit and
   PowerShell scripts get tested on the first Windows run (`docs/10-pc-test-plan.md`).
 
 ### What it can't do
@@ -160,6 +168,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 | `scripts/textscan/` | Scans the exported game text and plans the voice mutes |
 | `scripts/voicemute/` | Mutes the planned windows in voice files, as a separate mod |
 | `scripts/gore/` | Makes gore materials invisible (reaches gore inside merged meshes), as a separate mod |
+| `scripts/undergarments/` | White undergarments for unclothed bodies, as a separate mod |
 | `scripts/imagereview/` | Contact sheets (numbered thumbnails) for reviewing textures and video frames |
 | `environment/`, `quarantine/`, `backups/` | Local outputs and downloads (contents not tracked) |
 

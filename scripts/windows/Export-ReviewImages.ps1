@@ -25,6 +25,7 @@ param(
     [string]$Match,
     [string]$List,
     [int]$Size = 256,
+    [switch]$FullSize,   # keep the original size (for building, not reviewing)
     [switch]$IncludeMaps
 )
 
@@ -58,7 +59,10 @@ foreach ($f in $files) {
     $rel = $f.FullName.Substring($root.Length + 1)
     $dir = Join-Path $outFull (Split-Path -Parent $rel)
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
-    & $Texconv -nologo -y -ft png -f R8G8B8A8_UNORM -w $Size -h $Size -o $dir $f.FullName | Out-Null
+    $tcArgs = @('-nologo', '-y', '-ft', 'png', '-f', 'R8G8B8A8_UNORM')
+    if (-not $FullSize) { $tcArgs += @('-w', $Size, '-h', $Size) }
+    $tcArgs += @('-o', $dir, $f.FullName)
+    & $Texconv @tcArgs | Out-Null
     if ($LASTEXITCODE -eq 0) { $ok++ } else { $bad++; Write-Warning "texconv failed: $rel" }
 }
 Write-Host "$ok textures converted, $bad failed -> $outFull"

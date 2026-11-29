@@ -120,6 +120,15 @@ def read_png(data):
     return width, height, out
 
 
+def write_png_rgba(width, height, rgba_rows):
+    raw = b"".join(b"\0" + bytes(r) for r in rgba_rows)
+
+    def chunk(kind, body):
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xFFFFFFFF)
+    return (PNG_SIG + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b""))
+
+
 def write_png(width, height, rgb_rows):
     raw = b"".join(b"\0" + bytes(r) for r in rgb_rows)
 
