@@ -1,13 +1,14 @@
 # Teen Patch: perks (DRAFT). Read by TeenPatch_Perks.pas.
-#   <editor id> | <strip|keep> | <new name or -> | <new description or ->
+#   <editor id> | <strip|keep|strip-lock|lock> | <new name or -> | <new description or ->
+# strip = remove its effects; lock = unreachable level requirement + a never-true condition
 # One line per RANK. Editor ids are filled in from the survey (TeenSurvey_perks.csv).
 # New names/descriptions: yours to choose (like the drink names).
 #
-# Cannibal (all ranks): strip its effects, so the eating option never appears.
+# Cannibal (all ranks): strip its effects AND lock it (decision 16): it does nothing and can't be picked.
 # Names chosen (decision 14), exact spelling: Impossible Antics | How'd you even get this? YOU CANT!
-#   <CannibalRank1 editor id> | strip | Impossible Antics | How'd you even get this? YOU CANT!
-#   <CannibalRank2 editor id> | strip | Impossible Antics | How'd you even get this? YOU CANT!
-#   <CannibalRank3 editor id> | strip | Impossible Antics | How'd you even get this? YOU CANT!
+#   <CannibalRank1 editor id> | strip-lock | Impossible Antics | How'd you even get this? YOU CANT!
+#   <CannibalRank2 editor id> | strip-lock | Impossible Antics | How'd you even get this? YOU CANT!
+#   <CannibalRank3 editor id> | strip-lock | Impossible Antics | How'd you even get this? YOU CANT!
 #
 # Bloody Mess: left as it is (decision 15). No line.
 #

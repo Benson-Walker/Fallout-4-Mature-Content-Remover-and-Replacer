@@ -74,7 +74,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 | `inventory/README.md` | Column meanings and allowed values |
 | `reviews/_TEMPLATE.md` | Pre-download review, copied per mod |
 | `tests/` | Stage checklists |
-| `scripts/windows/` | PowerShell: inspect, baseline manifest, user-data backup, profile gore settings |
+| `scripts/windows/` | PowerShell: inspect, baseline manifest, user-data backup, profile gore settings, **pre-launch check** (the only way to start the game) |
 | `scripts/linux/` | Python 3 equivalents for Steam/Proton (and any Wine prefix) |
 | `scripts/fo4edit/` | FO4Edit scripts that build the **Teen Patch** (renames, subtitles, hidden dialogue, perks, smoking) and read-only survey/export scripts |
 | `scripts/textscan/` | Scans the exported game text and plans the voice mutes |

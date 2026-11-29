@@ -9,6 +9,7 @@ They write only inside this project: `environment/` and `backups/`.
 | Baseline manifest of the game folder | `Baseline-Manifest.ps1 -Mode Create [-IncludeArchives]` | `baseline_manifest.py create [--include-archives]` |
 | Check the original is unchanged | `Baseline-Manifest.ps1 -Mode Verify` (exit 1 = changed) | `baseline_manifest.py verify` (exit 1 = changed) |
 | Gore + screen blood off in the **Teen profile's** INI (`-Undo` reverses) | `Set-TeenProfileGore.ps1 -ProfilePath P [-Undo]` | — |
+| **Pre-launch check, the only way to start the game** (`-Record` after the audit; `-Launch` to play, after approval) | `Start-TeenFallout4.ps1 [-Record \| -Launch]` | — |
 | Back up saves/INIs/load order (+ folders) | `Backup-Fallout4UserData.ps1 [-ExtraPath P] [-Label L] [-SkipUserData]` | `backup_userdata.py [--extra P] [--label L] [--prefix P] [--skip-userdata]` |
 
 Windows: run from PowerShell with `powershell -ExecutionPolicy Bypass -File .\<script>.ps1 …`

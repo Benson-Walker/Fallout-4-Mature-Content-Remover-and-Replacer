@@ -3,8 +3,9 @@ quarantine/*
 !quarantine/README.md
 backups/*
 !backups/README.md
-# Scan outputs can be large
-environment/*.manifest.csv
+# Local reports (paths, hashes, logs): never published
+environment/*
+!environment/.gitkeep
 
 # Kept local, not published:
 # - spoilers/: story details and the scanner's word lists (offensive words)

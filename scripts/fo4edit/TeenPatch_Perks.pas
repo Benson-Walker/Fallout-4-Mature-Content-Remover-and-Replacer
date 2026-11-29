@@ -2,11 +2,13 @@
   Teen Patch - perks (DRAFT, test on the PC).
 
   For each perk in "teen-patch-perks.txt": copies its winning version into
-  TeenPatch.esp, optionally removes all its effects (so it does nothing), and
+  TeenPatch.esp, optionally removes all its effects (so it does nothing), optionally
+  LOCKS it (level requirement raised to the field's maximum AND a never-true
+  condition, GetRandomPercent == -1, so it can't be picked at any level), and
   optionally gives it a new name and description. Writes ONLY to TeenPatch.esp.
 
   The list file (next to this script), one perk RANK per line, # = comment:
-      <editor id> | <strip|keep> | <new name or -> | <new description or ->
+      <editor id> | <strip|keep|strip-lock|lock> | <new name or -> | <new description or ->
   "-" keeps the current text. Each rank of a perk is its own record, so each needs
   a line. Editor ids come from the survey (TeenSurvey_perks.csv).
 
@@ -82,6 +84,28 @@ begin
   Result := edids.Count > 0;
 end;
 
+{ Never-true condition so the perk can't be taken. False if OR-linked conditions make it unsafe. }
+function AddBlocker(o: IInterface): Boolean;
+var
+  conds, c: IInterface;
+begin
+  Result := False;
+  conds := ElementByName(o, 'Conditions');
+  if Assigned(conds) and (ElementCount(conds) > 0) then begin
+    if Pos('Or', GetElementEditValues(ElementByIndex(conds, ElementCount(conds) - 1), 'CTDA\Type')) > 0 then Exit;
+    c := ElementAssign(conds, HighInteger, nil, False);
+  end else begin
+    conds := Add(o, 'Conditions', True);
+    c := ElementByIndex(conds, 0);
+  end;
+  SetElementEditValues(c, 'CTDA\Function', 'GetRandomPercent');
+  if Assigned(ElementByPath(c, 'CTDA\Comparison Value')) then
+    SetElementEditValues(c, 'CTDA\Comparison Value', '-1')
+  else
+    SetElementEditValues(c, 'CTDA\Comparison Value - Float', '-1');
+  Result := True;
+end;
+
 procedure Handle(r: IInterface; idx: Integer);
 var
   w, o, eff: IInterface;
@@ -94,9 +118,21 @@ begin
     AddRequiredElementMasters(w, patch, False);
     o := wbCopyElementToFile(w, patch, False, True);
   end;
-  if strip[idx] = 'strip' then begin
+  if Pos('strip', strip[idx]) > 0 then begin
     eff := ElementByName(o, 'Effects');
     if Assigned(eff) then Remove(eff);
+  end;
+  if Pos('lock', strip[idx]) > 0 then begin
+    { Highest level the field holds: try the 16-bit maximum, then the 8-bit one. }
+    if Assigned(ElementByPath(o, 'DATA\Level')) then begin
+      SetElementEditValues(o, 'DATA\Level', '65535');
+      if GetElementEditValues(o, 'DATA\Level') <> '65535' then
+        SetElementEditValues(o, 'DATA\Level', '255');
+      AddMessage('    level requirement now ' + GetElementEditValues(o, 'DATA\Level'));
+    end else
+      AddMessage('    WARNING: no DATA\Level field found - check this perk by hand');
+    if not AddBlocker(o) then
+      AddMessage('    WARNING: OR-linked conditions - lock condition NOT added, check by hand');
   end;
   if names[idx] <> '-' then SetElementEditValues(o, 'FULL', names[idx]);
   if descs[idx] <> '-' then SetElementEditValues(o, 'DESC', descs[idx]);

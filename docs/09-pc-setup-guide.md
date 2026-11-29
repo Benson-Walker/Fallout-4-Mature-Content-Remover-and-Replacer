@@ -108,6 +108,14 @@ read `TeenSurvey_summary.txt`.
 ```
 Should say **UNCHANGED**. Then Gate 2 is done and we start version 1's reviews and installs.
 
+## 10. The only way in (after Final gate B, decision 17)
+
+- Steam: right-click Fallout 4 → **Manage → Hide this game**.
+- Desktop shortcut, target:
+  `powershell -ExecutionPolicy Bypass -File C:\Modding\fo4-teen-conversion\scripts\windows\Start-TeenFallout4.ps1 -Launch`
+- It checks everything against the audited state first and refuses to start on any
+  difference. Red **BLOCKED** = don't play; tell me what it listed.
+
 ## Never, during set-up
 
 - Press **Play** in Steam, or **Run** on Fallout 4 in MO2, or open `Fallout4.exe` / `Fallout4Launcher.exe`.

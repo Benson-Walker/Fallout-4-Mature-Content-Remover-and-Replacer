@@ -48,6 +48,8 @@ be added to an existing save, so a version 1 playthrough carries on into version
 | Subtitles matching the mutes | Built (`TeenPatch_Subtitles.pas` + scanner output) |
 | Videos and perk-card art: reviewed from frames, failing ones blanked | Procedure in the audit checklist |
 
+**Starting the game:** only through `Start-TeenFallout4.ps1 -Launch` (decision 17).
+
 **Offline audit for v1:** Lanes A and B of `04-content-audit-checklist.md` over the v1
 load order. Then the remaining list and the confidence report, your decision, and only
 then the first launch, optionally with someone you trust playing the first stretch.

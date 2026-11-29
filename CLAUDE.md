@@ -21,6 +21,8 @@ reduced from M toward a comfortable T. Read `README.md`, `docs/workflow.md` and
 4. **Approval before anything destructive or irreversible.** Log each approval in
    `decisions/decision-log.md`.
 5. **Never claim the game is free of mature content.** Report what was checked and what remains.
+6. **Never run `Start-TeenFallout4.ps1 -Launch`** and never write `decisions/first-launch-approved.txt`.
+   Only the player does those (decision 17). Check-only and `-Record` are fine.
 
 ## Set-up decisions
 
