@@ -6,16 +6,33 @@ A tool for removing most mature content in Fallout 4 with the goal of bringing i
 
 Have you ever wanted to play Fallout 4 but don't want to deal with all of the messy gore, frequent language, and sexual themes?
 
-Use this tool to remove and/or replace most of the Mature content in Fallout 4. It removes gore bags/piles, removes profanity from subtitles and uses some basic muting for vocal lines, cleans up disturbing items from super mutant and raider camps. It replaces revealing and/or skimpy outfits on NPCs with existing modest outfits. Gory and/or Violent or innapropriate animations in perk animations and tutorials are removed. Some perks are taken out of play: the Cannibal perk no longer does anything, Lover's Embrace can't be earned, and Bloody Mess keeps its bonus but loses its gory description. Party Boy/Girl stays, since alcohol stays. "Chems" are kept as well as all addiction mechanics, but Alcohol and Tobacco products are renamed (drunk effects and alcohol addiction stay; the bottles and packs keep their original look). Smoking animations are removed where possible from characters. Romance and Flirting options in dialogue and most questlines tied to Romance is hidden. Cannibalism is removed, as well as VATS Kill Cameras and blood spatter, dismemberment, and exploding heads/limbs. Inneudo in dialogue is removed as much as possible, but some dialogue might slip past the filters.
+Use this tool to remove and/or replace most of the Mature content in Fallout 4. It removes gore bags/piles, removes profanity (strong and mild) from subtitles and uses some basic muting for vocal lines, cleans up disturbing items from super mutant and raider camps. It replaces revealing and/or skimpy outfits on NPCs with existing modest outfits. Gory and/or Violent or innapropriate animations in perk animations and tutorials are removed. Some perks are taken out of play: the Cannibal perk is renamed "Impossible Antics", does nothing, and can't be picked, and Lover's Embrace can't be earned. Bloody Mess and Party Boy/Girl stay as they are (with gore off, nobody visibly explodes). "Chems" are kept as well as all addiction mechanics, but Alcohol and Tobacco products are renamed (drunk effects and alcohol addiction stay; the bottles and packs keep their original look). Smoking animations are removed where possible from characters. Romance and Flirting options in dialogue and most questlines tied to Romance is hidden. Cannibalism is removed, as well as VATS Kill Cameras and blood spatter, dismemberment, and exploding heads/limbs. Inneudo in dialogue is removed as much as possible, but some dialogue might slip past the filters.
 
 
 # THIS IS A VERY ROUGH FIRST VERSION AND IS LARGELY INCOMPLETE. SOME CONTENT MAY SLIP PAST THE FILTERS. PLEASE USE AT YOUR OWN RISK!!!
 
 It is reccomended that you use the provided external mods in tandem with this to remove VATs Killcams, most Gore Bags, etc. - Stuff that could easily slip through my scripts. 
 
+Recommended external mods (reviewed in [`reviews/`](reviews/)):
+- [Fallout 4 Language Filter](https://www.nexusmods.com/fallout4/mods/54) (High level)
+- [1st Person No Cinematics or Slowmo VATS](https://www.nexusmods.com/fallout4/mods/97695) (the version that keeps slow motion)
+- [No Wounds on Player Body](https://www.nexusmods.com/fallout4/mods/67236)
+- [NO BLOOD](https://www.nexusmods.com/fallout4/mods/2749)
+
 Intended for use on Windows 11 only. Built with limited Linux compatibility. 
 
 Use with Mod Organizer 2!
+
+## Current status
+
+- **Version 1 covers the base game + the Wasteland, Contraptions and Vault-Tec Workshop add-ons.**
+  Automatron, Far Harbor and Nuka-World come in later versions; until then, don't install them.
+- **Nothing has been run in the game yet.** The FO4Edit and PowerShell scripts are written and
+  structure-checked; the Python parts (text scanner, voice muting) have passing tests on sample data.
+  The first real runs happen on a Windows PC. See [`docs/10-pc-test-plan.md`](docs/10-pc-test-plan.md).
+- **Start the game only through `scripts/windows/Start-TeenFallout4.ps1 -Launch`.** It checks the whole
+  setup against the audited state and refuses to start if anything differs.
+- The scanner's word lists aren't published here. See [`scripts/textscan/README.md`](scripts/textscan/README.md).
 
 ---
 
@@ -83,7 +100,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 
 ## First steps (on the gaming PC)
 
-Copy this folder to the PC. Keep it **outside** the game folder and outside
+Clone or copy this repository to the PC. Keep it **outside** the game folder and outside
 OneDrive/cloud-synced folders. Then:
 
 **Windows** (PowerShell, no admin needed):
