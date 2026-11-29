@@ -14,8 +14,8 @@ Runs on any machine with Python 3.8+ (here: the helper server), so the text neve
 
 Word lists: `spoilers/wordlists/*.txt` (**offensive words**: not for you to open). **They aren't published in this repository**: put your own lists there (one category per file, format below) before running the scanner or its tests. One
 pattern per line, matched as whole words; `~` = broad, reported for review, never auto-muted.
-Muted automatically: strong language, blasphemy, slurs, sexual (sure matches); `--mute-mild`
-adds mild language.
+Muted automatically: strong and mild language, blasphemy, slurs, sexual (sure matches;
+mild language since decision 19). `--keep-mild` leaves mild language alone.
 
 Tests: `python3 -I scripts/textscan/test_textscan.py` (15 tests, passing 2026-11-29).
 Test words are ROT13-scrambled, so this folder holds no offensive words in plain text.

@@ -32,7 +32,7 @@ be added to an existing save, so a version 1 playthrough carries on into version
 | Kill cameras | 1st Person No Cinematics or Slowmo VATS (M018), slow motion kept; VATS Tweaks (M007) as fallback |
 | Gore props (two common ones) | Remove Meat Bag… (M004): on hold, compared with our gore script after the survey |
 | Suggestive posters / magazines | Image review first; then 2287 (M012) / Alternative Magazine Covers (M013), or our own texture blanks |
-| Base-game swearing (voice + text) | Fallout 4 Language Filter (M008), Medium level if offered |
+| Base-game swearing (voice + text) | Fallout 4 Language Filter (M008), **High** level (decision 19) |
 
 **Teen Patch, version 1 parts** (our scripts, built for the v1 load order):
 
@@ -81,5 +81,5 @@ A plugin that lists an add-on as a master won't load when that add-on is off.
 ## Decided (decision 13)
 
 - v1 add-ons as in the table (Far Harbor waits for v2).
-- Mild language (damn, hell, crap) **kept**: flagged by the scanner, never muted.
+- Mild language: **removed** after all (decision 19).
 - The Unofficial Patch is **out of v1**.

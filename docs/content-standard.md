@@ -25,7 +25,7 @@ all combat. Each line below needs a level:
 | V7 | Torture / sadism | Remove | |
 | V8 | Execution of non-hostile NPCs by player choice | Flag | Quest-critical in places |
 | L1 | Strong profanity in subtitles / text | Remove | Changeable in plugins |
-| L1m | Mild language (damn, hell, crap) | **Keep** (decision 13) | Common in T games |
+| L1m | Mild language (damn, hell, crap) | **Remove** (decision 19) | Muted and `--` like strong language |
 | L2 | Strong profanity in **voiced audio** | **Mute** the estimated window around each word (decision 10) | Every DLC included |
 | L3 | Slurs | Remove | |
 | L4 | Graffiti and sign textures | Reduce | Textures |
@@ -47,13 +47,13 @@ all combat. Each line below needs a level:
 
 **Tier 1: must be gone.** Checked with the scanner + targeted reading + image review.
 Anything left in Tier 1 blocks the first launch until it's fixed or you accept it by name.
-- Slurs; strong swearing (voice and text)
+- Slurs; swearing, strong and mild (voice and text, decision 19)
 - Sexual or strongly suggestive content: dialogue, romance/flirting, images, outfits that reveal
 - Graphic gore: dismemberment, body parts, gore props, torture, cannibalism, kill cameras
 - Graphic videos and perk/stat animations
 
 **Tier 2: reduced, a few leftovers OK.**
-- Mild language (kept anyway: decision 13), mild innuendo with no keywords
+- Mild innuendo with no keywords (mild language itself is removed: decision 19)
 - Small blood stains, minor props, a stray poster that isn't suggestive
 - Dark themes and tone (softened, never removed)
 

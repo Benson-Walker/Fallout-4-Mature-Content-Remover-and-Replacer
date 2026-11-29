@@ -1,7 +1,7 @@
 # Voice mutes (decision 10)
 
 Mutes the estimated window around each swear, slur, blasphemy or sexual word in voiced
-lines (mild language stays: decision 13) and writes the results as a new MO2 mod,
+lines (mild language included: decision 19) and writes the results as a new MO2 mod,
 **Teen Voice Mutes**. The game's archives are only read. Subtitles get matching `--`
 edits through `scripts/fo4edit/TeenPatch_Subtitles.pas`.
 

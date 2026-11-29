@@ -41,6 +41,7 @@ class TestFalsePositives(unittest.TestCase):
             "Pass the shellfish, then the bass.",
             "We need more stimpaks and RadAway.",
             "Grandma's Homeade Cheeky Juice and Cheep Woozy Juice.",
+            "Hello! The Hellfire armor is in the shell casing crate.",
         ]
         for line in clean:
             with self.subTest(line=line):
@@ -108,7 +109,7 @@ class TestSubtitles(unittest.TestCase):
     def test_replaces_only_muted_words(self):
         line = r("Jung gur shpx, ybbx ng gung qnza guvat.")
         new = ts.subtitle_text(line, ts.find_hits(line, PATS))
-        self.assertEqual(new, r("Jung gur --, ybbx ng gung qnza guvat."))   # mild kept (decision 13)
+        self.assertEqual(new, r("Jung gur --, ybbx ng gung -- guvat."))   # mild muted too (decision 19)
 
     def test_clean_line_unchanged(self):
         line = "Nice weather today."

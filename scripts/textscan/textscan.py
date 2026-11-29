@@ -11,7 +11,7 @@ scripts/fo4edit/TeenPatch_ExportText.pas. Reads only; writes into --out:
   subtitle_edits.tsv  the same lines' subtitles with the muted words as "--"
                   (read by scripts/fo4edit/TeenPatch_Subtitles.pas)
 
-  python3 textscan.py EXPORT.tsv [EXPORT2.tsv ...] [--out DIR] [--lists DIR] [--mute-mild]
+  python3 textscan.py EXPORT.tsv [EXPORT2.tsv ...] [--out DIR] [--lists DIR] [--keep-mild]
 
 Word lists: one regex per line in spoilers/wordlists/*.txt, matched as whole words,
 case-insensitive. A leading "~" marks a broad word: reported as "review", never muted
@@ -30,7 +30,7 @@ DEFAULT_LISTS = PROJECT / "spoilers" / "wordlists"
 DEFAULT_OUT = PROJECT / "spoilers" / "scans"
 
 # Categories that get muted in voiced lines (sure matches only).
-MUTE_CATEGORIES = {"strong-language", "blasphemy", "slurs", "sexual"}
+MUTE_CATEGORIES = {"strong-language", "mild-language", "blasphemy", "slurs", "sexual"}   # mild added: decision 19
 WHOLE_LINE_SHARE = 0.5   # mute the whole line if more than this share would be muted
 WHOLE_LINE_WORDS = 3     # ...or if the line is this short and has a sure hit
 FIELDS = ["kind", "plugin", "local_id", "editor_id", "context", "response", "text"]
@@ -132,10 +132,10 @@ def main(argv=None):
     ap.add_argument("exports", nargs="+")
     ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--lists", default=str(DEFAULT_LISTS))
-    ap.add_argument("--mute-mild", action="store_true", help="also mute mild language")
+    ap.add_argument("--keep-mild", action="store_true", help="don't mute mild language (decision 19 mutes it)")
     a = ap.parse_args(argv)
-    if a.mute_mild:
-        MUTE_CATEGORIES.add("mild-language")
+    if a.keep_mild:
+        MUTE_CATEGORIES.discard("mild-language")
 
     pats = load_lists(a.lists)
     out = Path(a.out)
