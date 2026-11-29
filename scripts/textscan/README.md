@@ -12,7 +12,7 @@ Runs on any machine with Python 3.8+ (here: the helper server), so the text neve
    - `mute_plan.csv`: per voiced line, where to mute (fractions of the line), or the whole line
    - `subtitle_edits.tsv`: those lines' subtitles with the muted words as `--`
 
-Word lists: `spoilers/wordlists/*.txt` (**offensive words**: not for you to open). One
+Word lists: `spoilers/wordlists/*.txt` (**offensive words**: not for you to open). **They aren't published in this repository**: put your own lists there (one category per file, format below) before running the scanner or its tests. One
 pattern per line, matched as whole words; `~` = broad, reported for review, never auto-muted.
 Muted automatically: strong language, blasphemy, slurs, sexual (sure matches); `--mute-mild`
 adds mild language.
