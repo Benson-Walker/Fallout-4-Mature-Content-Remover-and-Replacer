@@ -43,6 +43,20 @@ all combat. Each line below needs a level:
 | T2 | Terminal and holotape text with mature material | Reduce | Text, so it can be scanned |
 | T3 | Horror / disturbing imagery | Keep / Reduce | Teen allows some |
 
+## Two tiers (decision 18)
+
+**Tier 1: must be gone.** Checked with the scanner + targeted reading + image review.
+Anything left in Tier 1 blocks the first launch until it's fixed or you accept it by name.
+- Slurs; strong swearing (voice and text)
+- Sexual or strongly suggestive content: dialogue, romance/flirting, images, outfits that reveal
+- Graphic gore: dismemberment, body parts, gore props, torture, cannibalism, kill cameras
+- Graphic videos and perk/stat animations
+
+**Tier 2: reduced, a few leftovers OK.**
+- Mild language (kept anyway: decision 13), mild innuendo with no keywords
+- Small blood stains, minor props, a stray poster that isn't suggestive
+- Dark themes and tone (softened, never removed)
+
 ## Principles
 
 1. **Quest-critical content is flagged, not ripped out**, unless a mod handles it

@@ -22,6 +22,7 @@ or irreversible steps are only taken after a line here.
 | 15 | 2026-11-29 | Perks | **Bloody Mess keeps its original name and description** ("it doesn't hurt nobody"); no perk-file line needed. With gore off nobody visibly explodes; its damage bonus stays | User | |
 | 16 | 2026-11-29 | Perks | **Impossible Antics** (Cannibal) is also **locked**: level requirement raised to the field's maximum plus a never-true condition, so it can't be picked | User | `strip-lock` in `teen-patch-perks.txt` |
 | 17 | 2026-11-29 | Launching | Every play session starts **only** through `Start-TeenFallout4.ps1 -Launch`, which fails closed: it compares the PC with the recorded audited state and the key safety settings, and refuses to start on ANY difference. It also needs `decisions/first-launch-approved.txt` (written by the player after Final gate B). Fallout 4 is hidden in the Steam library. Claude never uses `-Launch` | User | "I don't want to run into ANYTHING" |
+| 18 | 2026-11-29 | Tolerance | Some leftovers are OK **as long as nothing is super suggestive, gory or offensive**. Content splits into two tiers (`content-standard.md`): **Tier 1 must be gone**, checked with targeted reading and image review; **Tier 2 is reduced**, and a few leftovers are acceptable. No full "maximum" pass; merged-mesh rebuilds only where the survey shows Tier 1 gore left | User | Replaces the "maximum" proposal |
 
 ## Open decisions
 
