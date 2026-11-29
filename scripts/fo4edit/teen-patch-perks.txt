@@ -9,8 +9,7 @@
 #   <CannibalRank2 editor id> | strip | Impossible Antics | How'd you even get this? YOU CANT!
 #   <CannibalRank3 editor id> | strip | Impossible Antics | How'd you even get this? YOU CANT!
 #
-# Bloody Mess (all ranks): keep the damage bonus, replace the gory description.
-#   <BloodyMessRank1 editor id> | keep | <your name or -> | <your description>
+# Bloody Mess: left as it is (decision 15). No line.
 #
 # Lover's Embrace: no line needed if romance is hidden (it can't be earned then).
 # The survey checks what can still grant it.

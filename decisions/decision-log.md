@@ -19,6 +19,7 @@ or irreversible steps are only taken after a line here.
 | 12 | 2026-11-29 | Videos | Videos and cutscenes are fine **unless** they contain gore, suggestive content or other above-T material. Each is reviewed from exported frames; failing ones are blanked or skipped, reversibly | User | |
 | 13 | 2026-11-29 | Release plan | **v1** = base game + Wasteland, Contraptions and Vault-Tec Workshops (+ the free Creation Club items that don't need the off add-ons). Automatron + Far Harbor in v2, Nuka-World in v3. **Unofficial Patch left out of v1.** **Mild language kept** (damn, hell, crap: not muted) | User | `docs/08-release-plan.md` |
 | 14 | 2026-11-29 | Mods + perks | **Approved:** M003 No Wounds on Player Body, M008 Language Filter (Medium if offered), M018 1st Person No Cinematics or Slowmo VATS (slow motion kept), M002 NO BLOOD (with its conditions). **Rejected:** M006 AnnoyingObjects. Each approved mod still gets its file check at download (Gate 4) before install. Cannibal perk renamed **"Impossible Antics"**, description **"How'd you even get this? YOU CANT!"** (exact spelling) | User | Bloody Mess description pending |
+| 15 | 2026-11-29 | Perks | **Bloody Mess keeps its original name and description** ("it doesn't hurt nobody"); no perk-file line needed. With gore off nobody visibly explodes; its damage bonus stays | User | |
 
 ## Open decisions
 
