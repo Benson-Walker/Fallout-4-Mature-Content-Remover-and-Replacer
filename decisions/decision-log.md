@@ -24,8 +24,11 @@ or irreversible steps are only taken after a line here.
 | 17 | 2026-11-29 | Launching | Every play session starts **only** through `Start-TeenFallout4.ps1 -Launch`, which fails closed: it compares the PC with the recorded audited state and the key safety settings, and refuses to start on ANY difference. It also needs `decisions/first-launch-approved.txt` (written by the player after Final gate B). Fallout 4 is hidden in the Steam library. Claude never uses `-Launch` | User | "I don't want to run into ANYTHING" |
 | 18 | 2026-11-29 | Tolerance | Some leftovers are OK **as long as nothing is super suggestive, gory or offensive**. Content splits into two tiers (`content-standard.md`): **Tier 1 must be gone**, checked with targeted reading and image review; **Tier 2 is reduced**, and a few leftovers are acceptable. No full "maximum" pass; merged-mesh rebuilds only where the survey shows Tier 1 gore left | User | Replaces the "maximum" proposal |
 | 19 | 2026-11-29 | Mild language | **Mild language goes too** (damn, hell, crap, piss…): muted in voice, `--` in subtitles, Language Filter on **High**. Reverses the mild part of decision 13. Costs almost no time: the scanner already finds it | User | |
+| 20 | 2026-11-29 | Unclothed bodies | **Looting clothes stays allowed.** What an unclothed body looks like (the game's "skin", e.g. `SkinNaked`) is changed from the painted-on underwear to **plain white undergarments**, based on an existing garment recoloured white (its own material copy, so the real item keeps its look). Shown only when nothing covers the body slot, instantly, no script. Covers adult humans (male and female models), children (precaution: they can't be killed or stripped in normal play) and non-feral ghouls if their skin needs it. Feral ghouls are left alone. Base garment chosen after the image review (Undershirt & jeans or the Athletic outfit suggested) | User | Replaces the "non-playable outfits" idea |
 
 ## Open decisions
+
+- [ ] Base garment for the white undergarments (after the image review)
 
 
 - [ ] Content standard levels (`docs/content-standard.md`)

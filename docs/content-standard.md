@@ -4,9 +4,10 @@
 
 ESRB Teen generally allows violence, some blood, crude humour, minimal
 suggestive themes, simulated gambling and/or infrequent strong language.
-Fallout 4 is rated **Mature** (verify the exact descriptors on the ESRB site;
-they are usually given as Blood and Gore, Intense Violence, Sexual Content,
-Strong Language, Use of Drugs). So the job is to **reduce** these, not to remove
+Fallout 4 is rated **Mature 17+**; the ESRB lists **Blood and Gore, Intense Violence,
+Strong Language and Use of Drugs** (esrb.org/ratings/39880, checked 2026-11-29; no sexual-content
+or nudity descriptor). This project goes further than the rating on romance and suggestive
+content by choice. So the job is to **reduce** these, not to remove
 all combat. Each line below needs a level:
 
 - **Keep**: leave as is
@@ -34,6 +35,7 @@ all combat. Each line below needs a level:
 | S3 | Implied sexual encounters (fade-to-black, "Lover's Embrace") | Remove | |
 | S4 | Suggestive posters, pin-ups, magazine covers, skeleton set-ups | Reduce | Textures + placed refs |
 | S5 | Revealing or skimpy outfits | **Replace** (decision 4) | Swap for modest clothing |
+| S6 | Unclothed bodies (after looting/trading) | **Replace** the painted-on underwear with white undergarments (decision 20) | Humans m/f, children, non-feral ghouls if needed |
 | D1 | Chems: names, icons, use animations/sounds | **Keep** (decision 8) | Fictional names, judged harmless |
 | D2 | Chem addiction and withdrawal | **Keep** (decision 8) | Shows the downside of drug use |
 | D3 | Alcohol and tobacco (items, NPC smoking idles) | **Rename** with your names (decision 9); smoking idles **off** where possible | `docs/teen-patch-chem-names.md` |

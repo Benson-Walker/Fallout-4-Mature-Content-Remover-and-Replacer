@@ -124,6 +124,7 @@ standard · `✗` still present (see notes) · `F` flagged/accepted · `n/a`.
 - [ ] Charisma / persuasion flirt lines with non-companions
 - [ ] Innuendo in NPC dialogue, terminals, holotapes (scan)
 - [ ] Suggestive images, posters, mannequin poses, skeleton poses
+- [ ] Unclothed bodies (decision 20): every skin (adult m/f, child, non-feral ghoul) points at the white-undergarment models; none left on the painted-on underwear
 - [ ] DLC companions and their romance options
 
 ### Optional quests
