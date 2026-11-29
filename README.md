@@ -96,6 +96,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 | `scripts/fo4edit/` | FO4Edit scripts that build the **Teen Patch** (renames, subtitles, hidden dialogue, perks, smoking) and read-only survey/export scripts |
 | `scripts/textscan/` | Scans the exported game text and plans the voice mutes |
 | `scripts/voicemute/` | Mutes the planned windows in voice files, as a separate mod |
+| `scripts/gore/` | Makes gore materials invisible (reaches gore inside merged meshes), as a separate mod |
 | `environment/`, `quarantine/`, `backups/` | Local outputs and downloads (contents not tracked) |
 
 ## First steps (on the gaming PC)

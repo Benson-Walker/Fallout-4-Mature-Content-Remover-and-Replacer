@@ -1,0 +1,46 @@
+# Gore decorations (Tier 1, decision 18)
+
+Two halves, because merged ("precombined") meshes can't be switched off object by object:
+
+| Half | Tool | Reaches | Writes |
+|---|---|---|---|
+| Switch off placed gore **outside** merged meshes | `scripts/fo4edit/TeenPatch_Gore.pas` + `teen-patch-gore.txt` | Each placed copy that nothing else points at | `TeenPatch.esp` only (Initially Disabled) |
+| Make gore **materials** invisible at their original paths | `scripts/gore/gore_blank.py` | Every object using that material, **including inside merged meshes** (they point at the original path) | A new MO2 mod, **Teen Gore Blanks** |
+
+## Safety rules
+
+- A material is **never blanked if any non-gore model also uses it** (e.g. corpse props
+  that share skin materials with living people). The tool searches every model for it; merged
+  meshes don't count. Without `--meshes` it writes nothing.
+- A placed object that **anything else points at** (quest, script, enable-parent link) is
+  left alone and listed for a manual look.
+- Copies inside merged meshes are never switched off (that would break the area's
+  performance). They're left to the material blanking.
+- What neither half can reach goes on the remaining list. If it's Tier 1, merged meshes are
+  rebuilt for that area only (decision 18).
+
+## Order (on the PC)
+
+1. Survey → `TeenSurvey_gore_objects.csv` (in `spoilers/scans/`).
+2. Unpack the material and mesh archives with BSArch (read only on the game).
+3. Image review of the candidate gore materials (contact sheets) → `gore-materials.txt` +
+   `gore-meshes.txt` (the gore models' paths, from the survey).
+4. `python gore_blank.py --list gore-materials.txt --materials <unpacked> --meshes <unpacked>
+   --gore-meshes gore-meshes.txt --out "C:\Modding\MO2\mods\Teen Gore Blanks" --dry-run`,
+   check `blank_report.csv`, then the same without `--dry-run`.
+5. FO4Edit: `TeenPatch_Gore.pas` with `teen-patch-gore.txt`.
+
+## How a material is made invisible
+
+`bgsm.py`: alpha 0, alpha test on (threshold 255) and the diffuse texture pointed at a fully
+transparent 4×4 texture (`Textures\TeenPatch\Invisible_d.dds`, written by the tool). Every
+other field is kept byte for byte. Format from ousnius' Material Editor (MIT).
+
+## Tests
+
+`python3 -I scripts/gore/tests/test_gore.py`: 10 tests, passing 2026-11-29. They use a real
+Fallout 4 (version 2) material, the default one from Material Editor's test files (MIT), plus
+synthetic models: shared materials are skipped, the game files untouched, no writes without
+the shared check. Not yet tested in the game itself: that alpha-tested materials really
+vanish inside merged meshes is what the material format and the community reports say. The
+first real check is offline, on the PC: a blanked material reopened and inspected in Material Editor.

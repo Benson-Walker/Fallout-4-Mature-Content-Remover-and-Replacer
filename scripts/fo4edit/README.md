@@ -13,6 +13,7 @@ is their test. Neither script starts the game.
 | `TeenPatch_HideDialogue.pas` + `teen-patch-hide-dialogue.txt` | DRAFT: hides flirt/romance options (never-true condition) | `TeenPatch.esp` only |
 | `TeenPatch_Perks.pas` + `teen-patch-perks.txt` | DRAFT: strips Cannibal's effects, new names/descriptions for perks you pick | `TeenPatch.esp` only |
 | `TeenPatch_NoSmoking.pas` + `teen-patch-smoking.txt` | DRAFT: blocks smoking animations, switches off smoking markers/furniture outside merged meshes | `TeenPatch.esp` only |
+| `TeenPatch_Gore.pas` + `teen-patch-gore.txt` | DRAFT: switches off placed gore outside merged meshes (skips anything something else points at) | `TeenPatch.esp` only |
 | `TeenPatch_Survey.pas` | Read-only survey: sizes the gore, outfits, smoking, perks and dialogue jobs | `TeenSurvey_summary.txt` (**counts only, spoiler-free**) + `TeenSurvey_*.csv` detail files (**spoilers**: move to `spoilers/scans/` unopened). Changes nothing |
 
 ## How to run (on the PC, through MO2's Teen profile)
