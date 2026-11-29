@@ -12,3 +12,7 @@ Use this tool to remove and/or replace most of the Mature content in Fallout 4. 
 # THIS IS A VERY ROUGH FIRST VERSION AND IS LARGELY INCOMPLETE. SOME CONTENT MAY SLIP PAST THE FILTERS. PLEASE USE AT YOUR OWN RISK!!!
 
 It is reccomended that you use the provided external mods in tandem with this to remove VATs Killcams, most Gore Bags, etc. - Stuff that could easily slip through my scripts. 
+
+Intended for use on Windows 11 only. Built with limited Linux compatibility. 
+
+Use with Mod Organizer 2!
