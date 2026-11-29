@@ -1,0 +1,4 @@
+# Teen Patch: clothing swaps (DRAFT). Read by TeenPatch_Outfits.pas.
+# One per line:  form:<plugin>:<revealing item id> => form:<plugin>:<modest item id>
+# Both are clothing/armor (ARMO) records already in the game, chosen from the image review
+# of the survey's TeenSurvey_outfits.csv. Ids only here; any names go in spoilers/.

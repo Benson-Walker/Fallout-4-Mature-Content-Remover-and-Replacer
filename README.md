@@ -34,6 +34,65 @@ Use with Mod Organizer 2!
   setup against the audited state and refuses to start if anything differs.
 - The scanner's word lists aren't published here. See [`scripts/textscan/README.md`](scripts/textscan/README.md).
 
+## How it all works
+
+**The game's own files are never changed.** Everything is layered on top through Mod
+Organizer 2, so switching a piece off in MO2 brings the original back.
+
+### The layers
+
+| Layer | What it is | What it does |
+|---|---|---|
+| Profile settings | Two lines in the Teen profile's INI (`Set-TeenProfileGore.ps1`) | Turns off dismemberment, combat blood and blood on the screen |
+| External mods | The [recommended mods](#current-status), each reviewed in `reviews/` | Kill cameras, base-game swearing (voice + text), wound marks, leftover blood |
+| **Teen Patch** (`TeenPatch.esp`) | One plugin, built by our FO4Edit scripts in `scripts/fo4edit/` | Renames alcohol and tobacco; subtitles with muted words as `--`; hides flirt and romance options; locks and empties the Cannibal perk; blocks smoking animations; swaps revealing clothing for modest clothing already in the game; switches off placed gore |
+| **Teen Voice Mutes** | Loose voice files, built by `scripts/voicemute/` | The same voice lines with a silent window where a swear, slur or sexual word was. Lip-sync and length unchanged |
+| **Teen Gore Blanks** | Loose material files, built by `scripts/gore/` | Gore materials made invisible at their original paths. This also reaches gore baked into the game's merged scenery meshes |
+
+### The pipeline
+
+```
+ 1. SURVEY (read-only)     FO4Edit scripts count and list gore, clothing, smoking,
+                           perks and dialogue                   -> TeenSurvey_*.csv
+ 2. EXPORT + SCAN          every line of game text is exported; the scanner flags
+                           swearing, slurs, sexual and drug talk -> hits, mute plan,
+                           subtitle edits
+ 3. REVIEW                 images (gore materials, posters, clothing, video and
+                           perk-card frames) become numbered contact sheets; the
+                           findings become the scripts' lists
+ 4. BUILD                  FO4Edit scripts -> TeenPatch.esp
+                           voicemute.py    -> Teen Voice Mutes
+                           gore_blank.py   -> Teen Gore Blanks
+ 5. CHECK (offline)        LOOT, FO4Edit conflicts, re-scan with everything on,
+                           baseline = original game unchanged
+ 6. REMAINING LIST         what's still there, by type and place (no spoilers),
+                           plus a confidence report; the player decides
+ 7. RECORD + PLAY          the audited state is recorded; Start-TeenFallout4.ps1
+                           compares the PC with it before every session and
+                           refuses to start the game on ANY difference
+```
+
+### Safety built in
+
+- **Read-only on the game:** every script reads the game's files and archives and writes
+  only to the patch, its own mod folders or this project. A hash manifest proves the
+  original install is unchanged after every stage.
+- **Nothing silent:** each script reports what it changed, and anything it couldn't
+  match or decide on its own ("manual look").
+- **Conservative defaults:** a gore material is never blanked if any normal model uses
+  it too; a placed object that a quest or script points at is never switched off; the
+  voice-mute and gore tools write nothing without their safety checks.
+- **Fail-closed launch:** the game starts only through `Start-TeenFallout4.ps1 -Launch`,
+  after the checks pass and the player's written approval exists.
+- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 45 tests, passing). The FO4Edit and
+  PowerShell scripts get tested on the first Windows run (`docs/10-pc-test-plan.md`).
+
+### What it can't do
+
+A word scan can't see meaning, so innuendo without keywords, or a dark scene told in
+clean words, can slip through. Story themes are softened, not removed. That's why step 6
+exists: the remaining list says what's left before anyone plays.
+
 ---
 
 ## About this repository
@@ -97,6 +156,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 | `scripts/textscan/` | Scans the exported game text and plans the voice mutes |
 | `scripts/voicemute/` | Mutes the planned windows in voice files, as a separate mod |
 | `scripts/gore/` | Makes gore materials invisible (reaches gore inside merged meshes), as a separate mod |
+| `scripts/imagereview/` | Contact sheets (numbered thumbnails) for reviewing textures and video frames |
 | `environment/`, `quarantine/`, `backups/` | Local outputs and downloads (contents not tracked) |
 
 ## First steps (on the gaming PC)

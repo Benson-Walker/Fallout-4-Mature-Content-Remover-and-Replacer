@@ -25,7 +25,7 @@ it myself once the tunnel (step 7) is up, and you only need to keep the tunnel o
 | 17 | Subtitle edits into the patch | You / 🔌 | 5 min | 5 min | Counts match the mute plan; nothing NOT FOUND |
 | 18 | Dialogue-hide, perks, smoking drafts (after their lists are filled from the survey) | You / 🔌 | 10 min each | 5 min each | Counts as expected; "manual look" items listed |
 | 18b | Gore: unpack material + mesh archives; `gore_blank.py --dry-run`, then real run; open one blanked material in Material Editor; `TeenPatch_Gore.pas` | 🔌 / You | 15 min | 20-40 min | Report: shared materials skipped, the rest blanked; material shows alpha test on; counts as expected |
-| 19 | Video frames (RAD Video Tools) + perk-card frames (JPEXS Free Flash Decompiler, from its GitHub) | You / 🔌 | 15 min | 20-40 min | Frame folders I can review |
+| 19 | Video frames (RAD Video Tools) + perk-card frames (JPEXS Free Flash Decompiler, from its GitHub) + texture PNGs (`Export-ReviewImages.ps1`, Microsoft texconv); contact sheets built on the helper server | You / 🔌 | 15 min | 20-40 min | Frame folders I can review |
 | 20 | Each install stage: LOOT sort + FO4Edit conflict check | You / 🔌 | 10-20 min per stage | — | No errors; every conflict explained |
 | 22 | Pre-launch check: `Start-TeenFallout4.ps1` (check only) during set-up, then `-Record` once the audit is done | 🔌 | 1 min | 1-3 min | During set-up it lists what's still missing; after `-Record`, **ALL CHECKS PASSED** |
 | 23 | Pre-launch check catches problems: switch off one mod in MO2, run the check: must say **BLOCKED**; switch it back: must pass | 🔌 | 5 min | 2 min | Blocks on the change, passes after |

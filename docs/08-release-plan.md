@@ -42,11 +42,11 @@ be added to an existing save, so a version 1 playthrough carries on into version
 | Characters smoking: off where possible | Draft written (list filled from the survey) |
 | Cannibal and Lover's Embrace perks: out of reach | Draft written (Cannibal stripped; Lover's Embrace unreachable once romance is hidden; your names/descriptions) |
 | Flirt and romance options: hidden | Draft written ("flirt" prompts + romance entries from the survey) |
-| Revealing outfits: swapped for modest vanilla clothes | Survey → image review → script |
+| Revealing outfits: swapped for modest vanilla clothes | Built: `TeenPatch_Outfits.pas` (draft) + image review tools. Swaps chosen from the review |
 | Gore decorations: art swap + switch off copies outside merged meshes | Built: `TeenPatch_Gore.pas` (draft) + `scripts/gore/gore_blank.py` (10 tests passing). Lists filled from the survey + image review. Tier 1 leftovers → targeted mesh rebuild |
 | Voice swearing the Language Filter misses, plus sexual lines, slurs and blasphemy: muted | Scanner, export and audio steps built and tested on synthetic files (`scripts/voicemute/`). First real run on the PC |
 | Subtitles matching the mutes | Built (`TeenPatch_Subtitles.pas` + scanner output) |
-| Videos and perk-card art: reviewed from frames, failing ones blanked | Procedure in the audit checklist |
+| Videos and perk-card art: reviewed from frames, failing ones blanked | Contact sheets built (`scripts/imagereview/`, 7 tests). Blank replacements made after the review |
 
 **Starting the game:** only through `Start-TeenFallout4.ps1 -Launch` (decision 17).
 
