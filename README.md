@@ -1,0 +1,106 @@
+# Fallout 4 Mature Content Remover and Replacer (AKA Fallout Cleaner)
+# VERY EARLY IN DEVELOPMENT - USE AT YOUR OWN RISK
+# YOU MUST HAVE FALLOUT 4 INSTALLED! COMPATIBILITY WITH DLCs IS LIMITED!
+
+A tool for removing most mature content in Fallout 4 with the goal of bringing it down to more of a "T" level. Please note that the dark themes and tone of the game can only be softened, not removed.
+
+Have you ever wanted to play Fallout 4 but don't want to deal with all of the messy gore, frequent language, and sexual themes?
+
+Use this tool to remove and/or replace most of the Mature content in Fallout 4. It removes gore bags/piles, removes profanity from subtitles and uses some basic muting for vocal lines, cleans up disturbing items from super mutant and raider camps. It replaces revealing and/or skimpy outfits on NPCs with existing modest outfits. Gory and/or Violent or innapropriate animations in perk animations and tutorials are removed. Some perks are removed altogether (ex. Party Boy/Girl, Cannibalism Perk, Lover's Embrace, Bloody Mess). "Chems" are kept as well as all addiction mechanics, but Alcohol and Tobacco products are renamed and reskinned. Smoking animations are removed where possible from characters. Romance and Flirting options in dialogue and most questlines tied to Romance is hidden. Cannibalism is removed, as well as VATS Kill Cameras and blood spatter, dismemberment, and exploding heads/limbs. Inneudo in dialogue is removed as much as possible, but some dialogue might slip past the filters.
+
+
+# THIS IS A VERY ROUGH FIRST VERSION AND IS LARGELY INCOMPLETE. SOME CONTENT MAY SLIP PAST THE FILTERS. PLEASE USE AT YOUR OWN RISK!!!
+
+It is reccomended that you use the provided external mods in tandem with this to remove VATs Killcams, most Gore Bags, etc. - Stuff that could easily slip through my scripts. 
+
+Intended for use on Windows 11 only. Built with limited Linux compatibility. 
+
+Use with Mod Organizer 2!
+
+---
+
+## About this repository
+
+A separate, reversible, modded Fallout 4 setup that keeps the original game as
+close to intact as possible while bringing mature content down toward what an
+ESRB **Teen** rating usually allows. This is a target, **not** a certification.
+The full brief is in [`docs/00-project-brief.md`](docs/00-project-brief.md).
+
+Target platform: **Windows**, with the scripts also available for **Linux
+(Steam/Proton)** ([`docs/platform-notes.md`](docs/platform-notes.md)).
+
+## Ground rules (summary of the brief)
+
+1. The original install and original saves are never modified. Every stage
+   checks this against a hash manifest (`Baseline-Manifest.ps1` / `baseline_manifest.py`).
+2. Nothing is downloaded until it has a review file in `reviews/`, and nothing
+   is installed until that review is approved (`decisions/`).
+3. Every installed file is recorded in `inventory/mods.csv`.
+4. Stop and ask before anything destructive or irreversible.
+5. No claim of "no mature content" without the testing in `docs/05-testing-report.md`
+   to back it up.
+6. **No-play rule (yours, 2026-11-28):** the game is not launched, tested or played
+   until the offline audit shows the mature content is gone, and you then give the
+   go-ahead. Every check before that works on files only. See `docs/workflow.md`.
+7. **Spoiler-free reports (yours, 2026-11-28):** everything written for you (reports,
+   checklists, summaries, chat replies) describes content by **type** (gore, strong
+   language…), by **base game or DLC**, and by **kind of place** (a side quest, a
+   companion, a hostile camp), with an item id. It never gives plot events, twists,
+   endings, quest outcomes, character secrets, or what you'd find in a particular place.
+   Names, locations and story details go only in `spoilers/`, which you never need to
+   open. A report item points there by id if you ever want to look one up.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `docs/00-project-brief.md` | The requirements, word for word |
+| `docs/01-installation-report.md` | **Deliverable 1**: environment, what was done, per stage |
+| `docs/02-mod-inventory.md` | **Deliverable 2**: readable inventory (source of truth: `inventory/mods.csv`) |
+| `docs/03-compatibility-report.md` | **Deliverable 3**: dependencies, version needs, conflicts, LOOT/xEdit results |
+| `docs/04-content-audit-checklist.md` | **Deliverable 4**: every content area × base game + each DLC |
+| `docs/05-testing-report.md` | **Deliverable 5**: staged test results |
+| `docs/06-backup-and-restore.md` | **Deliverable 6**: backups and rollback |
+| `docs/07-candidate-mod-list.md` | Researched candidate mods + gaps (nothing approved yet) |
+| `docs/08-release-plan.md` | Version 1 (base game + workshops), then the add-ons |
+| `docs/09-pc-setup-guide.md` | New PC → ready Teen profile, step by step, game never started |
+| `docs/10-pc-test-plan.md` | Every check on the PC, who runs it, rough times |
+| `docs/content-standard.md` | What "Teen" means for this project |
+| `docs/teen-patch-chem-names.md` | The alcohol and tobacco names |
+| `docs/platform-notes.md` | Windows vs Linux: tools, paths, differences |
+| `docs/workflow.md` | The stage gates, in order |
+| `decisions/decision-log.md` | Every decision, dated |
+| `inventory/mods.csv` | Machine-readable mod inventory (one row per mod) |
+| `inventory/README.md` | Column meanings and allowed values |
+| `reviews/_TEMPLATE.md` | Pre-download review, copied per mod |
+| `tests/` | Stage checklists |
+| `scripts/windows/` | PowerShell: inspect, baseline manifest, user-data backup, profile gore settings |
+| `scripts/linux/` | Python 3 equivalents for Steam/Proton (and any Wine prefix) |
+| `scripts/fo4edit/` | FO4Edit scripts that build the **Teen Patch** (renames, subtitles, hidden dialogue, perks, smoking) and read-only survey/export scripts |
+| `scripts/textscan/` | Scans the exported game text and plans the voice mutes |
+| `scripts/voicemute/` | Mutes the planned windows in voice files, as a separate mod |
+| `environment/`, `quarantine/`, `backups/` | Local outputs and downloads (contents not tracked) |
+
+## First steps (on the gaming PC)
+
+Copy this folder to the PC. Keep it **outside** the game folder and outside
+OneDrive/cloud-synced folders. Then:
+
+**Windows** (PowerShell, no admin needed):
+```powershell
+cd <project>\scripts\windows
+powershell -ExecutionPolicy Bypass -File .\Inspect-Fallout4.ps1
+```
+
+**Linux** (Python 3, which ships with nearly every distro, SteamOS included):
+```bash
+cd <project>/scripts/linux
+python3 inspect_fallout4.py          # non-Steam: --game-path DIR --prefix WINEPREFIX
+```
+
+The report it writes to `environment/` covers requirement 1
+(exact version, platform/store, DLC, OS). After that:
+[`docs/workflow.md`](docs/workflow.md), Gate 1 (backup + baseline manifest).
+
+All scripts **only read** from the game and user folders. They write only
+inside this project (`environment/`, `backups/`).

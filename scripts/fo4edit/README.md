@@ -1,0 +1,42 @@
+# Teen Patch: FO4Edit scripts
+
+Untested so far (written 2026-11-29, before the PC exists). The first run on the PC
+is their test. Neither script starts the game.
+
+| File | What it does | Writes |
+|---|---|---|
+| `TeenPatch_ListAlcoholTobacco.pas` | Step 1: lists every alcohol and tobacco item with its exact name, plugin and id | `TeenPatch_alcohol_tobacco.csv` only. **Changes nothing in the game data** |
+| `TeenPatch_Rename.pas` | Step 2: gives them the names in `teen-patch-names.txt` | `TeenPatch.esp` only (created if missing). Never touches the game's own files |
+| `teen-patch-names.txt` | The rename list (decision 9) | — |
+| `TeenPatch_ExportText.pas` | Read-only: exports every dialogue line, prompt and text field for the scanner (`scripts/textscan/`) | `TeenText_export.tsv` (**mature material**: to `spoilers/scans/` unopened). Changes nothing |
+| `TeenPatch_Subtitles.pas` | Puts the scanner's `--` subtitle edits (matching the voice mutes) into the patch | `TeenPatch.esp` only. Messages show ids and counts, no dialogue text |
+| `TeenPatch_HideDialogue.pas` + `teen-patch-hide-dialogue.txt` | DRAFT: hides flirt/romance options (never-true condition) | `TeenPatch.esp` only |
+| `TeenPatch_Perks.pas` + `teen-patch-perks.txt` | DRAFT: strips Cannibal's effects, new names/descriptions for perks you pick | `TeenPatch.esp` only |
+| `TeenPatch_NoSmoking.pas` + `teen-patch-smoking.txt` | DRAFT: blocks smoking animations, switches off smoking markers/furniture outside merged meshes | `TeenPatch.esp` only |
+| `TeenPatch_Survey.pas` | Read-only survey: sizes the gore, outfits, smoking, perks and dialogue jobs | `TeenSurvey_summary.txt` (**counts only, spoiler-free**) + `TeenSurvey_*.csv` detail files (**spoilers**: move to `spoilers/scans/` unopened). Changes nothing |
+
+## How to run (on the PC, through MO2's Teen profile)
+
+1. Copy the `.pas` and `.txt` files into FO4Edit's `Edit Scripts` folder.
+2. Start FO4Edit **from MO2** with the `Teen Conversion` profile, so it sees exactly that load order.
+3. **Step 1:** right-click any plugin → *Apply Script* → `TeenPatch_ListAlcoholTobacco`.
+   Check the CSV: every old name in `teen-patch-names.txt` should appear with that exact spelling.
+   Put the two quest wines in by id (`form:<plugin>:<id> => …`).
+4. **Step 2:** *Apply Script* → `TeenPatch_Rename`. The Messages tab shows each
+   rename and every list line that matched **nothing**. Fix those and run it again (safe to repeat).
+5. Close FO4Edit, tick **only** `TeenPatch.esp` to save. In MO2 it lands in *Overwrite*:
+   move it into a new mod called **Teen Patch**, then put it in the inventory.
+
+## What it changes
+
+Only the **name** of each item. Effects, drunk effects, addiction, models, labels
+on the bottles and voiced lines are all left as they are (decisions 8–9).
+
+## Things to check on the first run
+
+- `AddNewFileName(name, True)` creates an ESL-flagged plugin in recent FO4Edit
+  versions. If FO4Edit complains about it, create `TeenPatch.esp` by hand and run again.
+- The tobacco/ashtray items are junk (`MISC`) records. Step 1 shows whether their
+  in-game names match the list.
+
+Characters smoking will be handled in a separate script (idle animations, not names).

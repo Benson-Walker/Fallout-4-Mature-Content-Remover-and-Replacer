@@ -1,0 +1,3 @@
+# Teen Patch: smoking (DRAFT). Read by TeenPatch_NoSmoking.pas.
+# One record per line:  form:<plugin>:<6-digit id>
+# Filled in from the survey (TeenSurvey_smoking.csv) after checking each one really is smoking.

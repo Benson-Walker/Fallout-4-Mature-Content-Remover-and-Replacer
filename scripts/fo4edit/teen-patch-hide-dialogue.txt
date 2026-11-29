@@ -1,0 +1,7 @@
+# Teen Patch: dialogue options to hide (DRAFT). Read by TeenPatch_HideDialogue.pas.
+#   prompt: <word>               any player option whose dialogue-wheel prompt contains it
+#   form:<plugin>:<6-digit id>   one specific entry (romance lines found by the survey/scan)
+# Specific romance entries get added after the survey; their ids come from
+# spoilers/scans/ and are listed here as ids only (no dialogue text).
+
+prompt: flirt

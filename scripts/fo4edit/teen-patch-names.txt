@@ -1,0 +1,43 @@
+# Teen Patch rename list (decision 9). Old name => New name
+# Old names are the game's English names, matched on the item's ORIGINAL name, any case.
+# Exact old names get confirmed by step 1 (TeenPatch_ListAlcoholTobacco); fix any
+# line the rename step reports as NOT FOUND.
+# Items without a clear name use:  form:<plugin>:<6-digit local id> => New name
+
+# --- Beer ---
+Beer => Cheep Woozy Juice
+Ice Cold Beer => Ice Cold Cheep Woozy Juice
+Gwinnett Ale => Ale Cheep Woozy Juice
+Gwinnett Brew => Brew Cheep Woozy Juice
+Gwinnett Lager => Lager Cheep Woozy Juice
+Gwinnett Pale => Pale Cheep Woozy Juice
+Gwinnett Pilsner => Pilsner Cheep Woozy Juice
+Gwinnett Stout => Stout Cheep Woozy Juice
+Ice Cold Gwinnett Ale => Ice Cold Ale Cheep Woozy Juice
+Ice Cold Gwinnett Brew => Ice Cold Brew Cheep Woozy Juice
+Ice Cold Gwinnett Lager => Ice Cold Lager Cheep Woozy Juice
+Ice Cold Gwinnett Pale => Ice Cold Pale Cheep Woozy Juice
+Ice Cold Gwinnett Pilsner => Ice Cold Pilsner Cheep Woozy Juice
+Ice Cold Gwinnett Stout => Ice Cold Stout Cheep Woozy Juice
+
+# --- Spirits and wine ---
+Whiskey => Spicy Juice
+Bourbon => Bad Jooce
+Vodka => Russian Stupidity
+Wine => Purple from my shoe
+Rum => Ebola Cola
+Moonshine => Grandma's Homeade Cheeky Juice
+Bobrov's Best Moonshine => Bob's Famous Dumb Soda
+Dirty Wastelander => I.M. Stoopid's Famous Oops Juice
+Nuka-Cola Dark => Nuclear Waste + Water
+Ice Cold Nuka-Cola Dark => Ice Cold Nuclear Waste + Water
+
+# --- Two quest wines: filled in by form id after step 1 (names in spoilers/leads.md) ---
+# form:<plugin>:<id> => Idiot Brew
+# form:<plugin>:<id> => Moron Brew
+
+# --- Tobacco ---
+Pack of Cigarettes => Lil' Smokey Pack
+Carton of Cigarettes => Lil' Smokey Carton
+Cigar Box => Lil' Smokey Box
+Ashtray => Filthy Brownie Pan

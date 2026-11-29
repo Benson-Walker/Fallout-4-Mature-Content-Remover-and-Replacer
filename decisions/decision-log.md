@@ -1,0 +1,28 @@
+# Decision log
+
+Every approval, rejection and choice you make, newest at the bottom. Destructive
+or irreversible steps are only taken after a line here.
+
+| # | Date | Gate / item | Decision | By | Notes |
+|---|---|---|---|---|---|
+| 1 | 2026-11-28 | Project set-up | Primary platform Windows; keep Linux open | User | |
+| 2 | 2026-11-28 | Testing | **No-play rule:** never launch, test or play the game until mature content is stripped out completely. All stage checks are offline (files only). First launch only after Final gate A, with explicit approval | User | Replaces the in-game stage tests |
+| 3 | 2026-11-28 | Reporting | **Spoiler-free reports:** everything written for the user describes content by type, base game/DLC and kind of place, with an id; no story details. Names, locations, scan outputs and detailed notes go only in `spoilers/` | User | Applies to chat replies too |
+| 4 | 2026-11-28 | Content | The original mod list is withdrawn (the mods didn't exist). New targets: remove gore, gore props, blood, dismemberment; replace revealing outfits; remove profanity, adult and sexual themes in dialogue; rename chems; remove addiction and drunk mechanics if possible. Goal: a T most parents would accept | User | Candidate list: `docs/07-candidate-mod-list.md` |
+| 5 | 2026-11-28 | Platform | Windows, on a new PC (i5 9th gen, 16 GB, 240 GB SSD, integrated graphics, cheap GPU planned). Game not bought or installed yet; Gate 0 waits for it | User | Linux kept in the scripts, no longer the target |
+| 6 | 2026-11-28 | Edition | Fallout 4 **Game of the Year Edition** (Steam): base game + 6 add-ons, no 150+ item Creations bundle | User | Audit covers base, 6 DLC and the 9 free Creation Club items only. Current build is 1.11.x, which suits the current Unofficial Patch (M001) |
+| 7 | 2026-11-28 | Isolation | **Mod the Steam install in place** with MO2's virtual file system. No Stock Game copy. The rule is "preserve the original as much as possible, and keep everything reversible", not "never touch it" | User | Fits the 240 GB SSD. Reversal steps: `06-backup-and-restore.md` §6.4 |
+| 8 | 2026-11-29 | Substances | **Keep** chem names and chem addiction ("it discourages drug use"). **Remove** drug-use dialogue and quest content where possible. **Rename** alcohol and tobacco products. Drunk effects and alcohol addiction come off, since the drinks become soft drinks | User | Replaces the chem part of decision 4 |
+| 9 | 2026-11-29 | Alcohol / tobacco | **Keep** drunk effects and alcohol addiction ("it discourages drinking"). Rename alcohol and tobacco to the user's own names (`docs/teen-patch-chem-names.md`). Switch off characters smoking where possible | User | Replaces the drunk-effects part of decisions 4 and 8 |
+| 10 | 2026-11-29 | Voice swearing | No precise bleeping: estimate where the word falls in the line (from its position in the subtitle), then **mute a window around it** with a safety margin. A line that's mostly swearing is muted whole | User | Makes voice swearing fixable for every DLC |
+| 11 | 2026-11-29 | First play | The user will play once an extensive offline audit is done **and** Claude is confident it worked. The user does not want to be exposed to M content or distressed. Claude can't promise certainty, so it reports confidence with evidence per area, and the remaining list comes before any launch | User | Amends decision 2 |
+| 12 | 2026-11-29 | Videos | Videos and cutscenes are fine **unless** they contain gore, suggestive content or other above-T material. Each is reviewed from exported frames; failing ones are blanked or skipped, reversibly | User | |
+| 13 | 2026-11-29 | Release plan | **v1** = base game + Wasteland, Contraptions and Vault-Tec Workshops (+ the free Creation Club items that don't need the off add-ons). Automatron + Far Harbor in v2, Nuka-World in v3. **Unofficial Patch left out of v1.** **Mild language kept** (damn, hell, crap: not muted) | User | `docs/08-release-plan.md` |
+
+## Open decisions
+
+
+- [ ] Content standard levels (`docs/content-standard.md`)
+- [ ] Mod manager
+- [ ] Update handling
+- [ ] Console use allowed in the test profile (for audit-location visits)

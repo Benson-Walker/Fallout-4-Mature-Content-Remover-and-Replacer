@@ -1,0 +1,14 @@
+# Downloads awaiting review and backups: never in version control
+quarantine/*
+!quarantine/README.md
+backups/*
+!backups/README.md
+# Scan outputs can be large
+environment/*.manifest.csv
+
+# Kept local, not published:
+# - spoilers/: story details and the scanner's word lists (offensive words)
+# - docs/remote-access.md: connection details for the helper server
+spoilers/
+docs/remote-access.md
+__pycache__/
