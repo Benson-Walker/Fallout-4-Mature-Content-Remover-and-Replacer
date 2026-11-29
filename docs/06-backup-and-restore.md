@@ -57,6 +57,17 @@ python3 scripts/linux/baseline_manifest.py verify
 `modlist.txt` + `plugins.txt` + the downloads folder (and the hashes in the
 inventory) are enough to rebuild the whole set-up.
 
+## 6.3b Automatic and build-time backups
+
+- **Saves, every session:** `Start-TeenFallout4.ps1 -Launch` copies the profile's `saves`
+  folder to `backups/saves-<time>/` and checks every file before starting the game. If the
+  copy doesn't verify, the game isn't started. Nothing is ever deleted (a note appears past 5 GB).
+- **Before each build session** (any FO4Edit script, voice mutes, gore blanks):
+  `Backup-TeenMods.ps1` → `backups/teen-mods-<time>/` (Teen Patch, Teen Voice Mutes, Teen Gore
+  Blanks, the profile), with `MANIFEST.sha256`.
+- **Rebuild from scratch:** the scripts and their lists are in git, so `TeenPatch.esp` can be
+  rebuilt by running them in order on a fresh patch (`scripts/fo4edit/README.md`).
+
 ## 6.4 Rollback procedures
 
 ⚠ Restoring overwrites what's there now. Each restore starts by **backing up the

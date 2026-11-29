@@ -19,6 +19,8 @@ is their test. Neither script starts the game.
 
 ## How to run (on the PC, through MO2's Teen profile)
 
+0. **Back up first:** `scripts\windows\Backup-TeenMods.ps1` (copies the Teen Patch and the profile, verified).
+
 1. Copy the `.pas` and `.txt` files into FO4Edit's `Edit Scripts` folder.
 2. Start FO4Edit **from MO2** with the `Teen Conversion` profile, so it sees exactly that load order.
 3. **Step 1:** right-click any plugin → *Apply Script* → `TeenPatch_ListAlcoholTobacco`.

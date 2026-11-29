@@ -84,6 +84,10 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
   voice-mute and gore tools write nothing without their safety checks.
 - **Fail-closed launch:** the game starts only through `Start-TeenFallout4.ps1 -Launch`,
   after the checks pass and the player's written approval exists.
+- **Progress is backed up:** the launcher copies (and verifies) the profile's saves before every
+  session, and `Backup-TeenMods.ps1` copies the Teen Patch, the other Teen mods and the profile
+  before each build session. The scripts only ever add to `TeenPatch.esp` (never recreate or
+  wipe it), and the patch can be rebuilt from the scripts and lists in this repo.
 - **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 45 tests, passing). The FO4Edit and
   PowerShell scripts get tested on the first Windows run (`docs/10-pc-test-plan.md`).
 

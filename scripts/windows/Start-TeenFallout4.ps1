@@ -11,7 +11,8 @@
               which add-ons must be absent, Steam's update setting.
     -Launch : check, and ONLY if everything passes AND the first-launch approval file
               exists (decisions\first-launch-approved.txt, written by the player after
-              Final gate B), start Fallout 4 through MO2 with the Teen profile.
+              Final gate B), back up the profile's saves (backups\saves-<time>, checked
+              file by file; nothing is ever deleted), then start Fallout 4 through MO2.
 
     Blocks when:
       - Fallout 4 is already running
@@ -200,6 +201,29 @@ if ($Launch) {
     if (-not (Test-Path -LiteralPath $ApprovalFile) -or -not (Select-String -LiteralPath $ApprovalFile -Pattern '^approved' -Quiet)) {
         Write-Host '  Not starting: no first-launch approval yet (decisions\first-launch-approved.txt).' -ForegroundColor Yellow
         exit 2
+    }
+    $saves = Join-Path $MO2Path "profiles\$ProfileName\saves"
+    if (Test-Path -LiteralPath $saves) {
+        $dest = Join-Path $script:BackupDir "saves-$(Get-Stamp)"
+        Copy-Item -LiteralPath $saves -Destination $dest -Recurse
+        $all = @(Get-ChildItem -LiteralPath $saves -Recurse -File)
+        $bad = 0
+        foreach ($f in $all) {
+            $c = Join-Path $dest $f.FullName.Substring($saves.Length + 1)
+            if (-not (Test-Path -LiteralPath $c) -or (Hash $c) -ne (Hash $f.FullName)) { $bad++ }
+        }
+        if ($bad) {
+            Write-Host "  Not starting: the save backup didn't verify ($bad files). Your saves are untouched." -ForegroundColor Red
+            exit 3
+        }
+        Write-Host "  Saves backed up: $($all.Count) files -> $dest"
+        $total = 0L
+        foreach ($d in Get-ChildItem -LiteralPath $script:BackupDir -Directory -Filter 'saves-*') {
+            foreach ($f in Get-ChildItem -LiteralPath $d.FullName -Recurse -File) { $total += $f.Length }
+        }
+        if ($total -gt 5GB) {
+            Write-Host "  Note: save backups now take $(Format-Size $total). Old ones can be moved elsewhere." -ForegroundColor Yellow
+        }
     }
     Write-Host "  Starting Fallout 4 through MO2 ($ProfileName)..."
     Start-Process -FilePath (Join-Path $MO2Path 'ModOrganizer.exe') -ArgumentList @('-p', "`"$ProfileName`"", "`"moshortcut://:$ExecutableTitle`"")
