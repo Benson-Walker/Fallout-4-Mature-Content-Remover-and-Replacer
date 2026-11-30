@@ -1,3 +1,4 @@
 # Teen Patch: loading screens whose 3D model goes (DRAFT). Read by TeenPatch_LoadScreens.pas.
 # Either the single word  all  (every loading screen: tips and background stay, models go),
-# or one per line:  form:<plugin>:<6-digit id>  (from the review). Decision pending: all or listed.
+# or one per line:  form:<plugin>:<6-digit id>  (from the review). Decision 21: all.
+all

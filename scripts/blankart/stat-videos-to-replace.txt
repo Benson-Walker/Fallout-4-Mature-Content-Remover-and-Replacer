@@ -1,0 +1,7 @@
+# Stat videos to replace (decision 24). They only ever play at startup, sometimes, instead of the logo.
+# Interim: a 1-second black clip (blank_art.py video-frames <original> --seconds 1, then RAD Video Tools).
+# Final: the player's own video, same file name, Bink 2, in the Teen Blank Art mod's Video folder.
+# Exact file names confirmed by the inspection on the PC (Data\Video).
+STRENGTH.bk2
+ENDURANCE.bk2
+LUCK.bk2

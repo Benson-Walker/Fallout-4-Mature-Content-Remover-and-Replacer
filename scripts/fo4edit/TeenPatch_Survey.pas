@@ -124,7 +124,8 @@ begin
   if (sig = 'IDLE') or (sig = 'PERK') then Result := 'blocked=' + YesNo(HasNeverTrue(w));
   if sig = 'PERK' then
     Result := Result + ';effects=' + IntToStr(ElementCount(ElementByName(w, 'Effects'))) +
-              ';level=' + GetElementEditValues(w, 'DATA\Level');
+              ';level=' + GetElementEditValues(w, 'DATA\Level') +
+              ';clip=' + GetElementEditValues(w, 'FNAM');
   if sig = 'ARMO' then Result := 'addons=' + AddonEdids(w);
 end;
 
@@ -363,7 +364,7 @@ begin
     nSmoke := nSmoke + ScanByName(f, 'IDLE', SMOKE_WORDS, smoking);
     nSmoke := nSmoke + ScanByName(f, 'IDLM', SMOKE_WORDS, smoking);
     nSmoke := nSmoke + ScanByName(f, 'FURN', SMOKE_WORDS, smoking);
-    nPerk := nPerk + ScanByName(f, 'PERK', 'cannibal|lover|bloody mess|bloodymess|party boy|party girl|partyboy|partygirl', perks);
+    nPerk := nPerk + ScanByName(f, 'PERK', 'cannibal|lover|bloody mess|bloodymess|party boy|party girl|partyboy|partygirl|better critical|bettercritical|critical banker|criticalbanker|penetrator', perks);
     nSkin := nSkin + ScanByName(f, 'ARMO', 'skinnaked|skin naked|nakedskin|skinchild|skinghoul', skins);
     nSkin := nSkin + ScanByName(f, 'ARMA', 'nakedtorso|naked torso|nakedbody|childbody|ghoulbody', skins);
     ScanDialogue(f);

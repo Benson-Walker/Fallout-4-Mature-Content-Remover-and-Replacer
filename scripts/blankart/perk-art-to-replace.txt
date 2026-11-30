@@ -1,0 +1,8 @@
+# Perk pictures to replace (decision 23). Your art goes on the perk chart; the Pip-Boy
+# animations use the Vault Boy thumbs-up (PerkClip_Default.swf) unless your art is used there too.
+# The animation file names (PerkClip_<id>.swf) come from the survey (TeenSurvey_perks.csv, clip=).
+Cannibal (now "Impossible Antics")
+Bloody Mess
+Better Criticals
+Critical Banker
+Penetrator

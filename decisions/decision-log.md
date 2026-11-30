@@ -26,10 +26,20 @@ or irreversible steps are only taken after a line here.
 | 19 | 2026-11-29 | Mild language | **Mild language goes too** (damn, hell, crap, piss…): muted in voice, `--` in subtitles, Language Filter on **High**. Reverses the mild part of decision 13. Costs almost no time: the scanner already finds it | User | |
 | 20 | 2026-11-29 | Unclothed bodies | **Looting clothes stays allowed.** What an unclothed body looks like (the game's "skin", e.g. `SkinNaked`) is changed from the painted-on underwear to **plain white undergarments**, based on an existing garment recoloured white (its own material copy, so the real item keeps its look). Shown only when nothing covers the body slot, instantly, no script. Covers adult humans (male and female models), children (precaution: they can't be killed or stripped in normal play) and non-feral ghouls if their skin needs it. Feral ghouls are left alone. Base garment chosen after the image review (Undershirt & jeans or the Athletic outfit suggested) | User | Replaces the "non-playable outfits" idea |
 
+## Decisions 21-22 (2026-11-30)
+
+| # | Date | Gate / item | Decision | By | Notes |
+|---|---|---|---|---|---|
+| 21 | 2026-11-30 | Loading screens / perk cards | **Remove the 3D model from every loading screen** (tips and background stay). **Failing perk-card animations are replaced by the Vault Boy thumbs-up** (the game's default clip) | User | `teen-patch-loadscreens.txt` = all |
+| 22 | 2026-11-30 | Intro, endings, cutscenes | **Kept: essential to the story.** Not blanked by default. The player may have someone else watch them and judge their maturity; only that person's verdict can fail one. Stat videos and perk-chart thumbnails: **on hold** until the player has seen what's in them | User | Replaces the "blank failing videos" default for story videos |
+
+| 23 | 2026-11-30 | Perk pictures | The **blood and graphic** perk pictures go: **Cannibal (Impossible Antics), Bloody Mess, Better Criticals, Critical Banker, Penetrator**. On the perk chart, the player's own replacement art (edited into `LevelUpMenu.swf` with JPEXS); their Pip-Boy animations use the Vault Boy thumbs-up (decision 21) unless the player's art is used there too. Mister Sandman, Lady Killer, Ghoulish and the rest stay | User | `scripts/blankart/perk-art-to-replace.txt` |
+| 24 | 2026-11-30 | Stat videos | Only the gory ones go: **Strength, Endurance, Luck** get replaced (the player may make replacement videos; until then a 1-second black clip). The other four stay, so the "never play at startup" setting is **not** used. Each stat already has an in-game text description | User | Reverses that part of 21/22 |
+
 ## Open decisions
 
 - [ ] Base garment for the white undergarments (after the image review)
-- [ ] Loading screens: remove the 3D models from **all** of them, or only those failing the review
+- [ ] Replacement art for the 5 perk pictures and (optional) videos for Strength / Endurance / Luck: the player's
 
 
 - [ ] Content standard levels (`docs/content-standard.md`)

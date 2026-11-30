@@ -7,7 +7,7 @@ brings it back.
 
   video-info   python blank_art.py video-info <file.bk2> [...]
                length, frame rate and size from a Bink 2 video's header
-  video-frames python blank_art.py video-frames <original.bk2> --out <frames folder>
+  video-frames python blank_art.py video-frames <original.bk2> --out <frames folder> [--seconds N]
                black PNG frames for a blank of the SAME length, rate and size, plus
                frames.txt with the rate to give RAD Video Tools ("Bink it!", Bink 2)
                when it turns them into <original name>.bk2 inside the mod's Video folder
@@ -55,6 +55,9 @@ def cmd_video_info(a):
 
 def cmd_video_frames(a):
     i = bink_info(Path(a.video).read_bytes()[:64])
+    if a.seconds:                      # e.g. a short black clip for a startup video
+        i["frames"] = max(1, int(round(a.seconds * i["fps"])))
+        i["seconds"] = i["frames"] / i["fps"]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     black = png.write_png(i["width"], i["height"], [bytearray(i["width"] * 3) for _ in range(i["height"])])
@@ -103,6 +106,7 @@ def main(argv=None):
     f = sub.add_parser("video-frames")
     f.add_argument("video")
     f.add_argument("--out", required=True)
+    f.add_argument("--seconds", type=float, help="length of the blank (default: same as the original)")
     p = sub.add_parser("perk")
     p.add_argument("--default", required=True)
     p.add_argument("--names", required=True)

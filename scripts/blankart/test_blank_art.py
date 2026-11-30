@@ -48,6 +48,15 @@ class TestVideo(unittest.TestCase):
             self.assertIn("Video\\STRENGTH.bk2", info)
 
 
+    def test_short_blank(self):
+        with tempfile.TemporaryDirectory() as d:
+            v = Path(d) / "LUCK.bk2"
+            v.write_bytes(bink(frames=1800, w=40, h=20, num=30, den=1))
+            out = Path(d) / "frames"
+            ba.main(["video-frames", str(v), "--out", str(out), "--seconds", "1"])
+            self.assertEqual(len(list(out.glob("frame_*.png"))), 30)
+
+
 class TestPerk(unittest.TestCase):
     def test_copies_default_under_failing_names(self):
         with tempfile.TemporaryDirectory() as d:

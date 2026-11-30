@@ -126,8 +126,6 @@ function Test-Semantics {
     $ini = Join-Path $prof 'fallout4.ini'
     if ((Read-IniValue $ini 'General' 'bDisableAllGore') -ne '1') { Fail 'Gore is not switched off in the profile INI (bDisableAllGore=1).' }
     if ((Read-IniValue $ini 'ScreenSplatter' 'bBloodSplatterEnabled') -ne '0') { Fail 'Screen blood is not switched off in the profile INI.' }
-    $alt = Read-IniValue $ini 'General' 'fChancesToPlayAlternateIntro'
-    if ($alt -eq $null -or [double]$alt -ne 0) { Fail 'The stat videos can still play at startup (fChancesToPlayAlternateIntro must be 0).' }
     foreach ($other in 'fallout4custom.ini', 'fallout4prefs.ini') {
         $p = Join-Path $prof $other
         $g = Read-IniValue $p 'General' 'bDisableAllGore'
