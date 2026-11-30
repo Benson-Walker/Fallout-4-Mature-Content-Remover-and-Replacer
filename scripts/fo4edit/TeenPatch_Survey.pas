@@ -360,6 +360,7 @@ begin
     AddMessage('Surveying ' + GetFileName(f) + ' ...');
     ScanGore(f, 'STAT'); ScanGore(f, 'MSTT'); ScanGore(f, 'SCOL');
     ScanGore(f, 'FURN'); ScanGore(f, 'TXST'); ScanGore(f, 'PKIN');
+    ScanGore(f, 'CONT');   { gore containers: they may hold loot, so they get a new look, not switched off }
     ScanOutfits(f);
     nSmoke := nSmoke + ScanByName(f, 'IDLE', SMOKE_WORDS, smoking);
     nSmoke := nSmoke + ScanByName(f, 'IDLM', SMOKE_WORDS, smoking);

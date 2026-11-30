@@ -3,6 +3,12 @@
 
   Reads "teen-patch-gore.txt": one gore BASE object per line as form:<plugin>:<6-digit id>
   (picked from the survey's TeenSurvey_gore_objects.csv after the image review).
+
+  Gore CONTAINERS that hold loot are never switched off (the loot would go with them).
+  Give them a harmless look instead:
+      form:<plugin>:<id> => Meshes\<a neutral container model from the game>.nif
+  The container keeps its place, its contents and how it opens; only its model changes,
+  on the base record, so every copy changes at once.
   For every placed copy of each:
     inside a precombined (merged) mesh   left alone: the material blanking
                                          (scripts/gore/gore_blank.py) handles those
@@ -20,9 +26,9 @@ const
   LIST_NAME  = 'teen-patch-gore.txt';
 
 var
-  forms, scannedCells, precombined: TStringList;
+  forms, models, scannedCells, precombined: TStringList;
   patch: IInterface;
-  nOff, nAlready, nPre, nManual: Integer;
+  nOff, nAlready, nPre, nManual, nSwapped: Integer;
 
 function FindLoadedFile(name: string): IInterface;
 var
@@ -118,9 +124,25 @@ begin
   end;
 end;
 
+{ A container gets a new model instead of being switched off. }
+procedure SwapModel(obj: IInterface; model: string);
+var
+  w, o: IInterface;
+begin
+  w := WinningOverride(obj);
+  if GetFileName(GetFile(w)) = GetFileName(patch) then
+    o := w
+  else begin
+    AddRequiredElementMasters(w, patch, False);
+    o := wbCopyElementToFile(w, patch, False, True);
+  end;
+  SetElementEditValues(o, 'Model\MODL', model);
+  nSwapped := nSwapped + 1;
+end;
+
 procedure ScanSig(f: IInterface; sig: string);
 var
-  j: Integer;
+  j, k: Integer;
   g, r: IInterface;
   key: string;
 begin
@@ -130,7 +152,16 @@ begin
     r := ElementByIndex(g, j);
     if IsMaster(r) then begin
       key := LowerCase('form:' + GetFileName(f) + ':' + IntToHex(FormID(r) and $00FFFFFF, 6));
-      if forms.IndexOf(key) >= 0 then HandleBase(r);
+      k := forms.IndexOf(key);
+      if k >= 0 then begin
+        if models[k] <> '' then
+          SwapModel(r, models[k])
+        else if sig = 'CONT' then begin
+          nManual := nManual + 1;
+          AddMessage('Container left alone (it may hold loot): give it a model with  => Meshes\...nif : ' + key);
+        end else
+          HandleBase(r);
+      end;
     end;
   end;
 end;
@@ -144,9 +175,10 @@ var
 begin
   Result := 0;
   forms := TStringList.Create;
+  models := TStringList.Create;
   scannedCells := TStringList.Create; scannedCells.Sorted := True;
   precombined := TStringList.Create; precombined.Sorted := True;
-  nOff := 0; nAlready := 0; nPre := 0; nManual := 0;
+  nOff := 0; nAlready := 0; nPre := 0; nManual := 0; nSwapped := 0;
   if not FileExists(ScriptsPath + LIST_NAME) then begin
     AddMessage('ERROR: ' + ScriptsPath + LIST_NAME + ' not found.');
     Exit;
@@ -154,8 +186,16 @@ begin
   raw := TStringList.Create;
   raw.LoadFromFile(ScriptsPath + LIST_NAME);
   for i := 0 to raw.Count - 1 do begin
-    line := LowerCase(Trim(raw[i]));
-    if Copy(line, 1, 5) = 'form:' then forms.Add(line);
+    line := Trim(raw[i]);
+    if LowerCase(Copy(line, 1, 5)) = 'form:' then begin
+      if Pos('=>', line) > 0 then begin
+        forms.Add(LowerCase(Trim(Copy(line, 1, Pos('=>', line) - 1))));
+        models.Add(Trim(Copy(line, Pos('=>', line) + 2, Length(line))));
+      end else begin
+        forms.Add(LowerCase(line));
+        models.Add('');
+      end;
+    end;
   end;
   raw.Free;
   if forms.Count = 0 then begin
@@ -180,9 +220,10 @@ begin
   end;
   AddMessage('Switched off: ' + IntToStr(nOff) + '. Already off: ' + IntToStr(nAlready) +
              '. Inside merged meshes (left to the material blanking): ' + IntToStr(nPre) +
+             '. Containers given a harmless look: ' + IntToStr(nSwapped) +
              '. Manual look: ' + IntToStr(nManual) + '.');
   AddMessage('Nothing is saved until you close FO4Edit and tick ' + PATCH_NAME + '.');
-  forms.Free; scannedCells.Free; precombined.Free;
+  forms.Free; models.Free; scannedCells.Free; precombined.Free;
 end;
 
 end.

@@ -191,7 +191,10 @@ def check_outfits(rep, outfits_csv, outfits_file):
 
 def check_gore(rep, gore_objects, gore_refs, gore_file, manual_ids, blank_report):
     edid_of = {(r.get("id") or "").lower(): r.get("editor_id", "") for r in gore_objects}
-    wanted = {edid_of.get(form_id(l), "").lower() for l in list_lines(gore_file)} - {""}
+    lines = list_lines(gore_file)
+    switched = [l for l in lines if "=>" not in l]
+    swapped = [l.split("=>", 1) for l in lines if "=>" in l]
+    wanted = {edid_of.get(form_id(l), "").lower() for l in switched} - {""}
     manual = {form_id(x) for x in manual_ids}
     visible, pre = [], 0
     for r in gore_refs:
@@ -206,6 +209,18 @@ def check_gore(rep, gore_objects, gore_refs, gore_file, manual_ids, blank_report
             visible.append((rid, f"still on: {r.get('base_editor_id')}"))
     rep.add("Gore: listed props switched off outside merged meshes", visible, "none left on",
             note=f"{pre} copies inside merged meshes, left to the material blanking")
+    model_of = {(r.get("id") or "").lower(): (r.get("model") or "") for r in gore_objects}
+
+    def same(a, b):
+        n = lambda p: p.replace("\\", "/").lower().strip().lstrip("/").removeprefix("meshes/")
+        return n(a) == n(b)
+    bad = []
+    for src, model in swapped:
+        cur = model_of.get(form_id(src))
+        if cur is not None and not same(cur, model):
+            bad.append((form_id(src), "container still has its gore model"))
+    if swapped:
+        rep.add("Gore containers: harmless look, loot kept", bad, f"{len(swapped)} swapped")
     if blank_report is not None:
         shared = [(r["material"], r["detail"]) for r in blank_report if r["status"].startswith("skipped: shared")]
         other = [(r["material"], r["status"]) for r in blank_report

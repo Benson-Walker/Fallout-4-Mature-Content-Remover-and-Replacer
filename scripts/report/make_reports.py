@@ -50,6 +50,7 @@ CHECKS = [
     ("Gore: materials that couldn't", "Gore in scenery", "scenery shared with normal models",
      "can't be blanked without hiding ordinary things too"),
     ("Gore: materials skipped", "Gore in scenery", "a scenery material", "skipped by the blanking tool"),
+    ("Gore containers", "Gore containers", "a container", "still has its gore look"),
     ("Unclothed bodies", "Unclothed bodies", "the look of an unclothed body", "still the painted-on underwear"),
 ]
 # Tier 1 areas: (area, verifier checks it needs, hand-kept evidence it needs)
@@ -59,7 +60,8 @@ AREAS = [
     ("Flirting and romance", ["Flirt options"], ["romance entries hidden"]),
     ("Revealing clothing", ["Revealing clothing"], ["clothing image review"]),
     ("Unclothed bodies", ["Unclothed bodies"], ["undergarment models checked"]),
-    ("Gore props and decorations", ["Gore: listed props", "Gore: materials that couldn't", "Gore: materials skipped"],
+    ("Gore props and decorations", ["Gore: listed props", "Gore: materials that couldn't", "Gore: materials skipped",
+                                    "Gore containers?"],
      ["gore image review"]),
     ("Combat gore, blood and kill cameras", [], ["profile gore settings", "kill-camera mod checked"]),
     ("Cannibalism", ["Perks"], []),
@@ -130,8 +132,10 @@ def confidence(results, evidence):
     for area, needs, manual_needs in AREAS:
         proofs, missing, worst = [], [], "PASS"
         for prefix in needs:
+            optional = prefix.endswith("?")            # only runs when there's something to check
+            prefix = prefix.rstrip("?")
             got = [c for c in by_check if c["name"].startswith(prefix)]
-            if not got:
+            if not got and not optional:
                 missing.append(f"automatic check not run ({prefix.rstrip(':')})")
             for c in got:
                 proofs.append(f"{c['status']}: {c['name']}")

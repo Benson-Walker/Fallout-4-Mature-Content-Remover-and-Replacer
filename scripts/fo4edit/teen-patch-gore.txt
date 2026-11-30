@@ -2,3 +2,5 @@
 # One per line:  form:<plugin>:<6-digit id>
 # Filled in from the survey (TeenSurvey_gore_objects.csv) after the image review.
 # Copies inside merged meshes are handled by scripts/gore/gore_blank.py instead.
+# Gore CONTAINERS (they may hold loot) are never switched off; give them a harmless look:
+#   form:<plugin>:<id> => Meshes\<neutral container model>.nif

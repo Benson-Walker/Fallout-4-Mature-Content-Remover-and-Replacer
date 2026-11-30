@@ -14,6 +14,10 @@ Two halves, because merged ("precombined") meshes can't be switched off object b
   meshes don't count. Without `--meshes` it writes nothing.
 - A placed object that **anything else points at** (quest, script, enable-parent link) is
   left alone and listed for a manual look.
+- A gore **container** (it may hold loot) is never switched off: it gets a harmless model from
+  the game (`form:… => Meshes\….nif` in `teen-patch-gore.txt`), keeping its place, its contents
+  and how it opens. Listed without a model, it's left alone and flagged. The build check confirms
+  each swap.
 - Copies inside merged meshes are never switched off (that would break the area's
   performance). They're left to the material blanking.
 - What neither half can reach goes on the remaining list. If it's Tier 1, merged meshes are

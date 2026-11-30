@@ -63,9 +63,10 @@ class World:
         (d / "outfits.txt").write_text("form:Fallout4.esm:0G0001 => form:Fallout4.esm:0G0002\n".replace("0G", "01"))
         write_csv(self.sv / "TeenSurvey_outfits.csv", ["sig", "id", "editor_id", "name", "used_in_outfits"],
                   [["ARMO", "Fallout4.esm:010002", "Modest", "Modest", "5"]] + ([] if good else [["ARMO", "Fallout4.esm:010001", "Revealing", "R", "3"]]))
-        (d / "gore.txt").write_text("form:Fallout4.esm:020001\n")
+        (d / "gore.txt").write_text("form:Fallout4.esm:020001\nform:Fallout4.esm:020009 => Meshes\\Props\\Sack01.nif\n")
         write_csv(self.sv / "TeenSurvey_gore_objects.csv", ["sig", "id", "editor_id", "model", "placed", "in_precombine", "not_in_precombine", "already_off"],
-                  [["STAT", "Fallout4.esm:020001", "GoreBag01", "m.nif", "3", "1", "2", "0"]])
+                  [["STAT", "Fallout4.esm:020001", "GoreBag01", "m.nif", "3", "1", "2", "0"],
+                   ["CONT", "Fallout4.esm:020009", "GoreSackContainer", "Props\\Sack01.nif" if good else "SetDressing\\Gore\\MeatSack.nif", "2", "0", "2", "0"]])
         write_csv(self.sv / "TeenSurvey_gore_refs.csv", ["ref_id", "base_editor_id", "cell", "in_precombine", "already_off"],
                   [["Fallout4.esm:030001", "GoreBag01", "c", "no", "yes" if good else "no"],
                    ["Fallout4.esm:030002", "GoreBag01", "c", "yes", "no"],
@@ -105,7 +106,7 @@ class TestVerify(unittest.TestCase):
         rc, summary, details = self.run_world(True)
         self.assertEqual(rc, 0, summary)
         self.assertNotIn("[FAIL]", summary)
-        self.assertEqual(summary.count("[PASS]"), 11, summary)
+        self.assertEqual(summary.count("[PASS]"), 12, summary)
         self.assertIn("broad words left for the reading pass: sexual 1", summary)
         self.assertIn("1 copies inside merged meshes", summary)
         self.assertEqual(details, [])
@@ -115,7 +116,7 @@ class TestVerify(unittest.TestCase):
         self.assertEqual(rc, 1)
         failed = {d["check"] for d in details if d["status"] == "FAIL"}
         for name in ("Text: no Tier 1", "Alcohol and tobacco", "Voice mutes", "Perks", "Flirt", "Smoking",
-                     "Revealing clothing", "Gore: listed props", "Unclothed bodies"):
+                     "Revealing clothing", "Gore: listed props", "Gore containers", "Unclothed bodies"):
             self.assertTrue(any(f.startswith(name) for f in failed), f"{name} not caught: {failed}")
         self.assertIn("[WARN] Gore: materials that couldn't be blanked", summary)
         # the summary is spoiler-free: no matched words, no ids
