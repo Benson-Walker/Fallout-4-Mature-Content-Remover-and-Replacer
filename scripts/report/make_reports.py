@@ -51,6 +51,9 @@ CHECKS = [
      "can't be blanked without hiding ordinary things too"),
     ("Gore: materials skipped", "Gore in scenery", "a scenery material", "skipped by the blanking tool"),
     ("Gore containers", "Gore containers", "a container", "still has its gore look"),
+    ("Gore in merged scenery: shared materials hidden", "Gore in scenery", "merged scenery", "the hiding step didn't run for this area"),
+    ("Gore in merged scenery: areas where normal", "Gore in scenery", "merged scenery shared with normal objects",
+     "can't be hidden without hiding ordinary things in this area"),
     ("Unclothed bodies", "Unclothed bodies", "the look of an unclothed body", "still the painted-on underwear"),
 ]
 # Tier 1 areas: (area, verifier checks it needs, hand-kept evidence it needs)
@@ -61,7 +64,7 @@ AREAS = [
     ("Revealing clothing", ["Revealing clothing"], ["clothing image review"]),
     ("Unclothed bodies", ["Unclothed bodies"], ["undergarment models checked"]),
     ("Gore props and decorations", ["Gore: listed props", "Gore: materials that couldn't", "Gore: materials skipped",
-                                    "Gore containers?"],
+                                    "Gore containers?", "Gore in merged scenery: shared?", "Gore in merged scenery: areas?"],
      ["gore image review"]),
     ("Combat gore, blood and kill cameras", [], ["profile gore settings", "kill-camera mod checked"]),
     ("Cannibalism", ["Perks"], []),

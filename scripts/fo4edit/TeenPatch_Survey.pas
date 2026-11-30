@@ -36,7 +36,7 @@ const
   SMOKE_WORDS = 'smok|cigar|cigarette|tobacco';
 
 var
-  goreObj, goreRefs, outfits, smoking, perks, flirt, skins, summary: TStringList;
+  goreObj, goreRefs, outfits, smoking, perks, flirt, skins, members, summary: TStringList;
   scannedCells, precombined, armoKeys, armoCounts: TStringList;
   nGoreObj, nGoreRefs, nInPre, nNotPre, nAlreadyOff: Integer;
   nInfo, nLines, nWords, nFlirt, nSmoke, nPerk, nSkin: Integer;
@@ -146,19 +146,30 @@ begin
 end;
 
 { Every REFR that any sub-element of e links to goes into the precombined set. }
-procedure CollectRefLinks(e: IInterface);
+{ Every placed object in a cell's merged meshes goes into the precombined set, and one row
+  per object into TeenSurvey_precombined_members.csv: what's in that cell's merged scenery
+  and which model it uses (scripts/gore/precombine_blank.py proves a shared material is used
+  only by gore there before touching it). }
+procedure CollectRefLinks(e: IInterface; cellId: string);
 var
   i: Integer;
-  c, l: IInterface;
+  c, l, base: IInterface;
 begin
   for i := 0 to ElementCount(e) - 1 do begin
     c := ElementByIndex(e, i);
     l := LinksTo(c);
     if Assigned(l) then
       if Signature(l) = 'REFR' then
-        if precombined.IndexOf(IntToHex(FormID(l), 8)) < 0 then
+        if precombined.IndexOf(IntToHex(FormID(l), 8)) < 0 then begin
           precombined.Add(IntToHex(FormID(l), 8));
-    CollectRefLinks(c);
+          base := LinksTo(ElementBySignature(l, 'NAME'));
+          if Assigned(base) then begin
+            base := WinningOverride(base);
+            members.Add(Csv(cellId) + ',' + Csv(LocalId(l)) + ',' + Csv(Signature(base)) + ',' +
+                        Csv(EditorID(base)) + ',' + Csv(GetElementEditValues(base, 'Model\MODL')));
+          end;
+        end;
+    CollectRefLinks(c, cellId);
   end;
 end;
 
@@ -175,7 +186,7 @@ begin
   if scannedCells.IndexOf(key) < 0 then begin
     scannedCells.Add(key);
     x := ElementBySignature(cell, 'XCRI');
-    if Assigned(x) then CollectRefLinks(x);
+    if Assigned(x) then CollectRefLinks(x, LocalId(cell));
   end;
   Result := precombined.IndexOf(IntToHex(FormID(ref), 8)) >= 0;
 end;
@@ -200,6 +211,7 @@ begin
         if GetIsInitiallyDisabled(w) then nOff := nOff + 1;
         goreRefs.Add(Csv(LocalId(r)) + ',' + Csv(EditorID(obj)) + ',' +
                      Csv(Name(LinksTo(ElementByName(r, 'Cell')))) + ',' +
+                     Csv(LocalId(LinksTo(ElementByName(r, 'Cell')))) + ',' +
                      YesNo(pre) + ',' + YesNo(GetIsInitiallyDisabled(w)));
       end;
   end;
@@ -343,7 +355,8 @@ var
   f: IInterface;
 begin
   goreObj := TStringList.Create;   goreObj.Add('sig,id,editor_id,model,placed,in_precombine,not_in_precombine,already_off');
-  goreRefs := TStringList.Create;  goreRefs.Add('ref_id,base_editor_id,cell,in_precombine,already_off');
+  goreRefs := TStringList.Create;  goreRefs.Add('ref_id,base_editor_id,cell,cell_id,in_precombine,already_off');
+  members := TStringList.Create;   members.Add('cell_id,ref_id,base_sig,base_editor_id,model');
   outfits := TStringList.Create;   outfits.Add('sig,id,editor_id,name,used_in_outfits');
   smoking := TStringList.Create;   smoking.Add('sig,id,editor_id,name,referenced_by,extra');
   perks := TStringList.Create;     perks.Add('sig,id,editor_id,name,referenced_by,extra');
@@ -406,6 +419,7 @@ begin
   Save(summary, 'TeenSurvey_summary.txt');
   Save(goreObj, 'TeenSurvey_gore_objects.csv');
   Save(goreRefs, 'TeenSurvey_gore_refs.csv');
+  Save(members, 'TeenSurvey_precombined_members.csv');
   Save(outfits, 'TeenSurvey_outfits.csv');
   Save(smoking, 'TeenSurvey_smoking.csv');
   Save(perks, 'TeenSurvey_perks.csv');
@@ -414,7 +428,7 @@ begin
   for i := 0 to summary.Count - 1 do AddMessage(summary[i]);
   AddMessage('Detail files: move TeenSurvey_*.csv to spoilers/scans/ without opening them.');
 
-  goreObj.Free; goreRefs.Free; outfits.Free; smoking.Free; perks.Free; flirt.Free; skins.Free;
+  goreObj.Free; goreRefs.Free; members.Free; outfits.Free; smoking.Free; perks.Free; flirt.Free; skins.Free;
   summary.Free; scannedCells.Free; precombined.Free; armoKeys.Free; armoCounts.Free;
   Result := 0;
 end;

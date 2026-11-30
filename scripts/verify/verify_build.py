@@ -9,6 +9,7 @@ whichever inputs exist; each enables its checks. Runs on the helper server.
       [--names teen-patch-names.txt] [--perks teen-patch-perks.txt]
       [--smoking teen-patch-smoking.txt] [--outfits teen-patch-outfits.txt]
       [--gore teen-patch-gore.txt] [--gore-manual ids.txt] [--gore-report blank_report.csv]
+      [--precombine-report precombine_report.csv]
       [--undergarments teen-patch-undergarments.txt]
       [--mute-plan mute_plan.csv --voice-report voicemute_report.csv] [--lists DIR]
 
@@ -189,7 +190,7 @@ def check_outfits(rep, outfits_csv, outfits_file):
     rep.add("Revealing clothing swapped out of every outfit", bad, "none left in outfits")
 
 
-def check_gore(rep, gore_objects, gore_refs, gore_file, manual_ids, blank_report):
+def check_gore(rep, gore_objects, gore_refs, gore_file, manual_ids, blank_report, precombine_report=None):
     edid_of = {(r.get("id") or "").lower(): r.get("editor_id", "") for r in gore_objects}
     lines = list_lines(gore_file)
     switched = [l for l in lines if "=>" not in l]
@@ -221,12 +222,24 @@ def check_gore(rep, gore_objects, gore_refs, gore_file, manual_ids, blank_report
             bad.append((form_id(src), "container still has its gore model"))
     if swapped:
         rep.add("Gore containers: harmless look, loot kept", bad, f"{len(swapped)} swapped")
+    if precombine_report is not None:
+        normal = [(f"{r['cell']} {r['material']}", r["detail"]) for r in precombine_report
+                  if r["status"].startswith("skipped: normal objects")]
+        broken = [(f"{r['cell']} {r['material']}", r["detail"]) for r in precombine_report
+                  if r["status"].startswith("skipped") and not r["status"].startswith("skipped: normal objects")]
+        hidden = sum(1 for r in precombine_report if r["status"] == "hidden")
+        rep.add("Gore in merged scenery: shared materials hidden where only gore uses them", broken,
+                f"{hidden} area/material pair(s) hidden")
+        rep.add("Gore in merged scenery: areas where normal objects share the material", normal, "none",
+                warn=True, note="these go on the remaining list, or get a targeted rebuild of that area")
     if blank_report is not None:
-        shared = [(r["material"], r["detail"]) for r in blank_report if r["status"].startswith("skipped: shared")]
+        shared = [] if precombine_report is not None else \
+            [(r["material"], r["detail"]) for r in blank_report if r["status"].startswith("skipped: shared")]
         other = [(r["material"], r["status"]) for r in blank_report
                  if r["status"].startswith("skipped") and not r["status"].startswith("skipped: shared")]
         rep.add("Gore: materials that couldn't be blanked because normal models use them", shared,
-                "none", warn=True, note="these go on the remaining list or need a targeted fix")
+                "none" if precombine_report is None else "handled per area by the merged-scenery step",
+                warn=True, note="these go on the remaining list or need a targeted fix")
         rep.add("Gore: materials skipped for other reasons", other, "none")
 
 
@@ -249,7 +262,7 @@ def main(argv=None):
     ap.add_argument("--export")
     ap.add_argument("--survey")
     ap.add_argument("--lists", default=str(textscan.DEFAULT_LISTS))
-    for opt in ("names", "perks", "smoking", "outfits", "gore", "gore-manual", "gore-report",
+    for opt in ("names", "perks", "smoking", "outfits", "gore", "gore-manual", "gore-report", "precombine-report",
                 "undergarments", "mute-plan", "voice-report"):
         ap.add_argument("--" + opt)
     a = ap.parse_args(argv)
@@ -278,7 +291,8 @@ def main(argv=None):
     if a.gore and survey("gore_objects") is not None and survey("gore_refs") is not None:
         manual = list_lines(a.gore_manual) if a.gore_manual else []
         check_gore(rep, survey("gore_objects"), survey("gore_refs"), a.gore, manual,
-                   read_csv(a.gore_report) if a.gore_report else None)
+                   read_csv(a.gore_report) if a.gore_report else None,
+                   read_csv(a.precombine_report) if a.precombine_report else None)
     if a.undergarments and survey("skins") is not None:
         check_skins(rep, survey("skins"), a.undergarments)
 

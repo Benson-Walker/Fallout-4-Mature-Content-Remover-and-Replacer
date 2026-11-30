@@ -75,6 +75,10 @@ class World:
         write_csv(d / "blank.csv", ["material", "status", "detail"],
                   [["materials/gore/a.bgsm", "blanked", "models using it: 2"]] +
                   ([] if good else [["materials/actors/skin.bgsm", "skipped: shared", "also used by: body.nif"]]))
+        write_csv(d / "precombine.csv", ["cell", "material", "status", "detail"],
+                  [["Fallout4.esm:01A2B3", "materials/actors/skin.bgsm", "hidden", "1 merged-scenery file(s)"]] +
+                  ([] if good else [["Fallout4.esm:01C0DE", "materials/actors/skin.bgsm", "skipped: normal objects use it here", "statue"],
+                                    ["Fallout4.esm:01D00D", "materials/actors/skin.bgsm", "skipped", "no --precombined folder given for fallout4.esm"]]))
         (d / "under.txt").write_text("form:Fallout4.esm:000D64 | form:Fallout4.esm:000001 | form:Fallout4.esm:000002 | m.nif | f.nif\n")
         write_csv(self.sv / "TeenSurvey_skins.csv", ["sig", "id", "editor_id", "name", "referenced_by", "extra"],
                   [["ARMO", "Fallout4.esm:000D64", "SkinNaked", "", "40",
@@ -86,6 +90,7 @@ class World:
                 "--names", str(d / "names.txt"), "--mute-plan", str(d / "plan.csv"), "--voice-report", str(d / "voice.csv"),
                 "--perks", str(d / "perks.txt"), "--smoking", str(d / "smoking.txt"), "--outfits", str(d / "outfits.txt"),
                 "--gore", str(d / "gore.txt"), "--gore-manual", str(d / "manual.txt"), "--gore-report", str(d / "blank.csv"),
+                "--precombine-report", str(d / "precombine.csv"),
                 "--undergarments", str(d / "under.txt")]
 
 
@@ -106,7 +111,7 @@ class TestVerify(unittest.TestCase):
         rc, summary, details = self.run_world(True)
         self.assertEqual(rc, 0, summary)
         self.assertNotIn("[FAIL]", summary)
-        self.assertEqual(summary.count("[PASS]"), 12, summary)
+        self.assertEqual(summary.count("[PASS]"), 14, summary)
         self.assertIn("broad words left for the reading pass: sexual 1", summary)
         self.assertIn("1 copies inside merged meshes", summary)
         self.assertEqual(details, [])
@@ -118,7 +123,8 @@ class TestVerify(unittest.TestCase):
         for name in ("Text: no Tier 1", "Alcohol and tobacco", "Voice mutes", "Perks", "Flirt", "Smoking",
                      "Revealing clothing", "Gore: listed props", "Gore containers", "Unclothed bodies"):
             self.assertTrue(any(f.startswith(name) for f in failed), f"{name} not caught: {failed}")
-        self.assertIn("[WARN] Gore: materials that couldn't be blanked", summary)
+        self.assertIn("[WARN] Gore in merged scenery: areas where normal objects share", summary)
+        self.assertIn("[FAIL] Gore in merged scenery: shared materials hidden", summary)
         # the summary is spoiler-free: no matched words, no ids
         for word in (r("shpx"), r("qnza"), "030001", "GoreBag"):
             self.assertNotIn(word.lower(), summary.lower())

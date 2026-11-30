@@ -13,6 +13,8 @@
   "gore_materials": "C:\\Modding\\fo4-teen-conversion\\spoilers\\scans\\gore-materials.txt",
   "gore_meshes": "C:\\Modding\\fo4-teen-conversion\\spoilers\\scans\\gore-meshes.txt",
   "gore_manual": "",
+  "survey_dir": "C:\\Modding\\fo4-teen-conversion\\spoilers\\scans\\survey",
+  "precombined": {"Fallout4.esm": "C:\\Modding\\work\\meshes"},
 
   "undergarment_png_dir": "C:\\Modding\\work\\undergarment-png",
   "texconv": "C:\\Modding\\Tools\\texconv.exe",

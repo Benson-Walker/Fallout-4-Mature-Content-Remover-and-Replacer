@@ -194,7 +194,17 @@ def s_gore(c):
     rc, txt = c.python("gore/gore_blank.py", "--list", c.cfg["gore_materials"], "--materials", c.cfg["materials_dir"],
                        "--meshes", c.cfg["meshes_dir"], "--gore-meshes", c.cfg["gore_meshes"], "--out", out)
     c.must(rc == 0, "gore blanking failed:\n" + txt[-800:])
-    return "gore materials blanked (shared ones skipped and reported)"
+    if not (c.cfg.get("precombined") and c.cfg.get("survey_dir")):
+        return "gore materials blanked (shared ones skipped and reported; merged-scenery step not configured)"
+    sv = Path(c.cfg["survey_dir"])
+    args = ["--shared", out / "blank_report.csv", "--gore-refs", sv / "TeenSurvey_gore_refs.csv",
+            "--members", sv / "TeenSurvey_precombined_members.csv", "--gore-meshes", c.cfg["gore_meshes"],
+            "--materials", c.cfg["materials_dir"], "--meshes", c.cfg["meshes_dir"], "--out", out]
+    for plugin, root in c.cfg["precombined"].items():
+        args += ["--precombined", f"{plugin}={root}"]
+    rc, txt = c.python("gore/precombine_blank.py", *args)
+    c.must(rc == 0, "hiding gore in merged scenery failed:\n" + txt[-800:])
+    return "gore materials blanked; shared-material gore hidden in merged scenery where only gore uses it"
 
 
 def s_undergarments(c):
@@ -245,6 +255,9 @@ def s_verify(c):
     br = Path(c.cfg.get("mo2", ".")) / "mods" / "Teen Gore Blanks" / "blank_report.csv"
     if br.exists():
         args += ["--gore-report", br]
+    pr = br.parent / "precombine_report.csv"
+    if pr.exists():
+        args += ["--precombine-report", pr]
     if c.cfg.get("gore_manual"):
         args += ["--gore-manual", c.cfg["gore_manual"]]
     rc, txt = c.python("verify/verify_build.py", *args)

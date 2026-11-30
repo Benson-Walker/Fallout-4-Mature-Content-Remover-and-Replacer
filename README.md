@@ -31,7 +31,7 @@ Use with Mod Organizer 2!
 
   | Part | State |
   |---|---|
-  | Text scanner, voice muting, gore material blanking, white undergarments, image review, blank art, build verifier, report generator, build runner (Python) | Built; **75 tests passing** on sample data and a real Fallout 4 material file |
+  | Text scanner, voice muting, gore material blanking, white undergarments, image review, blank art, build verifier, report generator, build runner (Python) | Built; **80 tests passing** on sample data and a real Fallout 4 material file |
   | Teen Patch scripts (FO4Edit): renames, subtitles, other text, hidden dialogue, perks, smoking, outfits, gore, undergarments, loading screens, survey, text export | Written and structure-checked; first real run on a Windows PC |
   | Windows scripts (PowerShell): inspection, backups, baseline, profile settings, image export, pre-launch check | Written and reviewed; first real run on a Windows PC |
 
@@ -53,7 +53,7 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
 | External mods | The [recommended mods](#current-status), each reviewed in `reviews/` | Kill cameras, base-game swearing (voice + text), wound marks, leftover blood |
 | **Teen Patch** (`TeenPatch.esp`) | One plugin, built by our FO4Edit scripts in `scripts/fo4edit/` | Renames alcohol and tobacco; subtitles and every other text (terminals, notes, names) with muted words as `--`; hides flirt and romance options; locks and empties the Cannibal perk; blocks smoking animations; swaps revealing clothing for modest clothing already in the game; switches off placed gore; points the game's "skins" (unclothed bodies) at the white undergarments |
 | **Teen Voice Mutes** | Loose voice files, built by `scripts/voicemute/` | The same voice lines with a silent window where a swear, slur or sexual word was. Lip-sync and length unchanged |
-| **Teen Gore Blanks** | Loose material files, built by `scripts/gore/` | Gore materials made invisible at their original paths. This also reaches gore baked into the game's merged scenery meshes |
+| **Teen Gore Blanks** | Loose material and scenery files, built by `scripts/gore/` | Gore materials made invisible at their original paths, which also reaches gore baked into the game's merged scenery. Where a gore prop shares its material with normal things (like corpse props and living people's skin), it's hidden only inside the merged scenery of the areas where nothing normal uses it |
 | **Teen Blank Art** | Loose files, built by `scripts/blankart/` and the player's own art | Replacements for the gory stat videos (Strength, Endurance, Luck) and the 5 blood/graphic perks' pictures: the Vault Boy thumbs-up, animated in the Pip-Boy and as a still on the perk chart |
 | **Teen Undergarments** | White copies of an existing garment (model, material, texture), built by `scripts/undergarments/` | What an unclothed body looks like after looting or trading: plain white undergarments instead of painted-on underwear (adults, children, non-feral ghouls) |
 
@@ -92,7 +92,8 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
 - **Nothing silent:** each script reports what it changed, and anything it couldn't
   match or decide on its own ("manual look").
 - **Conservative defaults:** a gore material is never blanked if any normal model uses
-  it too; a placed object that a quest or script points at is never switched off; the
+  it too (it's hidden per area instead, only where the merged scenery proves only gore uses it);
+  a gore container keeps its loot and just gets a harmless look; a placed object that a quest or script points at is never switched off; the
   voice-mute and gore tools write nothing without their safety checks.
 - **Fail-closed launch:** the game starts only through `Start-TeenFallout4.ps1 -Launch`,
   after the checks pass and the player's written approval exists.
@@ -100,7 +101,7 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
   session, and `Backup-TeenMods.ps1` copies the Teen Patch, the other Teen mods and the profile
   before each build session. The scripts only ever add to `TeenPatch.esp` (never recreate or
   wipe it), and the patch can be rebuilt from the scripts and lists in this repo.
-- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 75 tests, passing). After every build, `scripts/verify/verify_build.py` checks each change independently (`docs/11-verification.md`). The FO4Edit and
+- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 80 tests, passing). After every build, `scripts/verify/verify_build.py` checks each change independently (`docs/11-verification.md`). The FO4Edit and
   PowerShell scripts get tested on the first Windows run (`docs/10-pc-test-plan.md`).
 
 ### What it can't do

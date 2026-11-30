@@ -1,7 +1,7 @@
 # Changelog
 
 Nothing here has been run in the game yet: the tools are written and the Python ones tested
-(75 tests); the first real runs happen on a Windows PC. See the README's "Current status".
+(80 tests); the first real runs happen on a Windows PC. See the README's "Current status".
 
 ## Unreleased: version 1 tooling (2026-11-28 to 2026-11-30)
 
@@ -15,7 +15,9 @@ Version 1 covers the base game + the Wasteland, Contraptions and Vault-Tec Works
 
 ### Content
 - Gore and blood: profile settings; kill cameras off (external mod); gore props switched off;
-  gore materials made invisible (reaches merged scenery); loading-screen 3D models removed.
+  gore materials made invisible (reaches merged scenery); gore that shares its material with
+  normal things hidden per area inside merged scenery, only where nothing normal uses it;
+  gore containers keep their loot with a harmless look; loading-screen 3D models removed.
 - Language: strong and mild swearing, slurs, blasphemy and sexual words found in every text
   field and replaced by `--`; voice lines muted in a window around each word.
 - Sexual content: flirt and romance options hidden; revealing clothing swapped for modest

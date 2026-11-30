@@ -44,7 +44,7 @@ be added to an existing save, so a version 1 playthrough carries on into version
 | Flirt and romance options: hidden | Draft written ("flirt" prompts + romance entries from the survey) |
 | Unclothed bodies: white undergarments instead of painted-on underwear (decision 20) | Built: `scripts/undergarments/` (8 tests passing) + `TeenPatch_Undergarments.pas` (draft); the survey lists the skins. Garment chosen after the image review |
 | Revealing outfits: swapped for modest vanilla clothes | Built: `TeenPatch_Outfits.pas` (draft) + image review tools. Swaps chosen from the review |
-| Gore decorations: art swap + switch off copies outside merged meshes | Built: `TeenPatch_Gore.pas` (draft) + `scripts/gore/gore_blank.py` (10 tests passing). Lists filled from the survey + image review. Tier 1 leftovers → targeted mesh rebuild |
+| Gore decorations: art swap + switch off copies outside merged meshes + per-area hiding of shared-material gore in merged scenery (`precombine_blank.py`, 5 tests) | Built: `TeenPatch_Gore.pas` (draft) + `scripts/gore/gore_blank.py` (10 tests passing). Lists filled from the survey + image review. Tier 1 leftovers → targeted mesh rebuild |
 | Voice swearing the Language Filter misses, plus sexual lines, slurs and blasphemy: muted | Scanner, export and audio steps built and tested on synthetic files (`scripts/voicemute/`). First real run on the PC |
 | Subtitles matching the mutes | Built (`TeenPatch_Subtitles.pas` + scanner output) |
 | Swearing in terminals, notes, books, messages, names, prompts | Built (`TeenPatch_TextEdits.pas` + the scanner's `text_edits.tsv`). Gap found while building the checker |

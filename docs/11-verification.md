@@ -27,7 +27,8 @@ Nothing in this table is verified yet: the PC hasn't arrived (2026-11-30).
 | Smoking animations | `verify_build.py` on a fresh survey | Every listed animation blocked | ✅ | ☐ | — |
 | Revealing clothing | `verify_build.py` on a fresh survey | No listed item left in any outfit | ✅ | ☐ | ☐ |
 | Gore props (outside merged meshes) | `verify_build.py` on a fresh survey | None of the listed props still on (except the "manual look" list) | ✅ | ☐ | ☐ |
-| Gore materials (inside merged meshes) | `gore_blank.py` report + one blanked material opened in Material Editor | Blanked or listed as shared (those go on the remaining list) | ✅ | ☐ | ☐ invisible in the scenery |
+| Gore materials (inside merged meshes) | `gore_blank.py` report + one blanked material opened in Material Editor | Blanked, or listed as shared | ✅ | ☐ | ☐ invisible in the scenery |
+| Shared-material gore in merged scenery | `precombine_blank.py` report; `verify_build.py` ("Gore in merged scenery" checks); one edited scenery file reopened in NifSkope | Hidden in every area where only gore uses it; the rest WARNed for your decision | ✅ | ☐ | ☐ |
 | White undergarments | `verify_build.py` on a fresh survey; models opened in a mesh viewer (NifSkope) | Every listed skin uses the new part; models open with the `_W` materials | ✅ | ☐ | ☐ look on a moving body |
 | Videos and perk cards | Replacement files present in the Teen Blank Art mod (covered by the pre-launch check's audited state); JPEXS-edited `LevelUpMenu.swf` reopened and the 5 pictures checked; story videos judged by the player's chosen person | Every decided replacement in place | ✅ (tools) | ☐ | ☐ |
 | Loading screens | FO4Edit: listed (or all) loading screens have no model in the winning version | No model left where decided | — | ☐ | — |
