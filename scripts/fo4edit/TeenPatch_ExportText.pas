@@ -11,7 +11,8 @@
     PROMPT  the short player-choice text on the dialogue wheel
     other   any text field of quests, terminals, books, holotapes, messages,
             loading screens, perks and the names of characters/items/places;
-            context = which field
+            context = <child positions>|<field name>, e.g. 3/0/1|BTXT - Text: the field's
+            exact place in the record (used by TeenPatch_TextEdits)
 
   Run it: load the whole Teen profile in FO4Edit, right-click any plugin >
   Apply Script > TeenPatch_ExportText.
@@ -77,20 +78,23 @@ begin
     Result := True;
 end;
 
-procedure WalkText(rec, e: IInterface);
+{ prefix = the chain of child positions from the record down to e, e.g. 3/0/1 }
+procedure WalkText(rec, e: IInterface; prefix: string);
 var
   i: Integer;
   c: IInterface;
-  v: string;
+  v, here: string;
 begin
   for i := 0 to ElementCount(e) - 1 do begin
     c := ElementByIndex(e, i);
+    if prefix = '' then here := IntToStr(i) else here := prefix + '/' + IntToStr(i);
     if ElementCount(c) > 0 then
-      WalkText(rec, c)
+      WalkText(rec, c, here)
     else begin
       v := GetEditValue(c);
       if LooksLikeText(c, v) then
-        Row(Signature(rec), GetFileName(GetFile(MasterOrSelf(rec))), LocalId(rec), EditorID(rec), Name(c), '', v);
+        Row(Signature(rec), GetFileName(GetFile(MasterOrSelf(rec))), LocalId(rec), EditorID(rec),
+            here + '|' + Name(c), '', v);
     end;
   end;
 end;
@@ -105,7 +109,7 @@ begin
   for i := 0 to ElementCount(g) - 1 do begin
     r := ElementByIndex(g, i);
     if (Signature(r) = sig) and IsMaster(r) then
-      WalkText(r, WinningOverride(r));
+      WalkText(r, WinningOverride(r), '');
   end;
 end;
 

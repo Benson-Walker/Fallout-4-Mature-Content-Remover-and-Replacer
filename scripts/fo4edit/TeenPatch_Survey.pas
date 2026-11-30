@@ -78,6 +78,56 @@ begin
   if b then Result := 'yes' else Result := 'no';
 end;
 
+{ True if the record carries the Teen Patch's never-true condition (GetRandomPercent == -1). }
+function HasNeverTrue(r: IInterface): Boolean;
+var
+  conds, c: IInterface;
+  i: Integer;
+begin
+  Result := False;
+  conds := ElementByName(r, 'Conditions');
+  if not Assigned(conds) then Exit;
+  for i := 0 to ElementCount(conds) - 1 do begin
+    c := ElementByIndex(conds, i);
+    if (GetElementEditValues(c, 'CTDA\Function') = 'GetRandomPercent') and
+       ((Copy(GetElementEditValues(c, 'CTDA\Comparison Value'), 1, 2) = '-1') or
+        (Copy(GetElementEditValues(c, 'CTDA\Comparison Value - Float'), 1, 2) = '-1')) then begin
+      Result := True;
+      Exit;
+    end;
+  end;
+end;
+
+{ Editor ids of the armor addons a skin/armor uses, joined with | }
+function AddonEdids(r: IInterface): string;
+var
+  models, l: IInterface;
+  i: Integer;
+begin
+  Result := '';
+  models := ElementByName(r, 'Models');
+  if not Assigned(models) then Exit;
+  for i := 0 to ElementCount(models) - 1 do begin
+    l := LinksTo(ElementByPath(ElementByIndex(models, i), 'MODL'));
+    if not Assigned(l) then l := LinksTo(ElementByIndex(ElementByIndex(models, i), 0));
+    if Assigned(l) then begin
+      if Result <> '' then Result := Result + '|';
+      Result := Result + EditorID(l);
+    end;
+  end;
+end;
+
+{ key=value facts the verifier reads, by record type }
+function Extra(sig: string; w: IInterface): string;
+begin
+  Result := '';
+  if (sig = 'IDLE') or (sig = 'PERK') then Result := 'blocked=' + YesNo(HasNeverTrue(w));
+  if sig = 'PERK' then
+    Result := Result + ';effects=' + IntToStr(ElementCount(ElementByName(w, 'Effects'))) +
+              ';level=' + GetElementEditValues(w, 'DATA\Level');
+  if sig = 'ARMO' then Result := 'addons=' + AddonEdids(w);
+end;
+
 function WordCount(s: string): Integer;
 var
   i: Integer;
@@ -232,7 +282,8 @@ begin
       if HasAny(EditorID(w), words) or HasAny(GetElementEditValues(w, 'FULL'), words) then begin
         Result := Result + 1;
         list.Add(Csv(sig) + ',' + Csv(LocalId(r)) + ',' + Csv(EditorID(w)) + ',' +
-                 Csv(GetElementEditValues(w, 'FULL')) + ',' + IntToStr(ReferencedByCount(r)));
+                 Csv(GetElementEditValues(w, 'FULL')) + ',' + IntToStr(ReferencedByCount(r)) + ',' +
+                 Csv(Extra(sig, w)));
       end;
     end;
   end;
@@ -270,7 +321,7 @@ begin
             prompt := GetElementEditValues(w, 'RNAM');
             if Pos('flirt', LowerCase(prompt)) > 0 then begin
               nFlirt := nFlirt + 1;
-              flirt.Add(Csv(LocalId(info)) + ',' + Csv(EditorID(d)) + ',' + Csv(prompt));
+              flirt.Add(Csv(LocalId(info)) + ',' + Csv(EditorID(d)) + ',' + Csv(prompt) + ',' + YesNo(HasNeverTrue(w)));
             end;
           end;
         end;
@@ -293,10 +344,10 @@ begin
   goreObj := TStringList.Create;   goreObj.Add('sig,id,editor_id,model,placed,in_precombine,not_in_precombine,already_off');
   goreRefs := TStringList.Create;  goreRefs.Add('ref_id,base_editor_id,cell,in_precombine,already_off');
   outfits := TStringList.Create;   outfits.Add('sig,id,editor_id,name,used_in_outfits');
-  smoking := TStringList.Create;   smoking.Add('sig,id,editor_id,name,referenced_by');
-  perks := TStringList.Create;     perks.Add('sig,id,editor_id,name,referenced_by');
-  flirt := TStringList.Create;     flirt.Add('info_id,topic_editor_id,prompt');
-  skins := TStringList.Create;     skins.Add('sig,id,editor_id,name,referenced_by');
+  smoking := TStringList.Create;   smoking.Add('sig,id,editor_id,name,referenced_by,extra');
+  perks := TStringList.Create;     perks.Add('sig,id,editor_id,name,referenced_by,extra');
+  flirt := TStringList.Create;     flirt.Add('info_id,topic_editor_id,prompt,blocked');
+  skins := TStringList.Create;     skins.Add('sig,id,editor_id,name,referenced_by,extra');
   summary := TStringList.Create;
   scannedCells := TStringList.Create; scannedCells.Sorted := True;
   precombined := TStringList.Create;  precombined.Sorted := True;

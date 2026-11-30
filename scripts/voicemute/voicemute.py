@@ -154,6 +154,50 @@ def process_fuz(data, windows, whole, codec):
     return build_fuz(lip, new_audio), muted, duration
 
 
+# ---------- independent check of finished files ----------
+
+def loudest_in_windows(wav_bytes, windows, whole):
+    """Peak |sample| inside the mute windows, fades excluded. 0 = silent."""
+    with wave.open(io.BytesIO(wav_bytes), "rb") as w:
+        p = w.getparams()
+        frames = w.readframes(p.nframes)
+    s = array.array("h")
+    s.frombytes(frames)
+    if sys.byteorder == "big":
+        s.byteswap()
+    fade = int(FADE_S * p.framerate) + 1
+    peak = 0
+    for a, b in seconds_windows(windows, p.nframes / p.framerate, whole):
+        fa, fb = int(a * p.framerate), min(p.nframes, int(round(b * p.framerate)))
+        for f in range(fa + (fade if fa > 0 else 0), fb - (fade if fb < p.nframes else 0)):
+            for c in range(p.nchannels):
+                peak = max(peak, abs(s[f * p.nchannels + c]))
+    return peak
+
+
+def check_output(out, plan_path, codec, limit=64):
+    """Decode every finished .fuz and measure its mute windows. limit: allowed peak
+    (lossy re-encoding leaves a faint residue; real speech peaks in the thousands)."""
+    rows = []
+    with open(plan_path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            name = file_name(row["local_id"], row["response"])
+            for p in Path(out).rglob("*.fuz"):
+                if p.name.lower() == name.lower():
+                    lip, audio = split_fuz(p.read_bytes())
+                    wav = codec.decode(audio) if riff_kind(audio) == b"XWMA" else audio
+                    peak = loudest_in_windows(wav, parse_windows(row.get("windows", "")),
+                                              row.get("whole_line", "").lower() == "yes")
+                    rows.append([str(p.relative_to(out)), peak, "silent" if peak <= limit else "NOT SILENT"])
+    with open(Path(out) / "voicemute_check.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["file", "peak_in_windows", "result"])
+        w.writerows(rows)
+    bad = sum(r[2] != "silent" for r in rows)
+    print(f"Checked {len(rows)} files: {len(rows) - bad} silent in every window, {bad} not.")
+    return 1 if bad or not rows else 0
+
+
 # ---------- plan ----------
 
 def parse_windows(s):
@@ -208,7 +252,15 @@ def main(argv=None, codec=None):
     ap.add_argument("--xwma", help="path to xWMAEncode.exe (needed unless --dry-run)")
     ap.add_argument("--override", action="append", default=[])
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--check", action="store_true",
+                    help="don't mute: decode the files already in --out and measure the windows")
     a = ap.parse_args(argv)
+    if a.check:
+        if codec is None:
+            if not a.xwma or not Path(a.xwma).is_file():
+                sys.exit("--check needs --xwma to decode")
+            codec = XwmaCodec(a.xwma)
+        return check_output(a.out, a.plan, codec)
 
     out = Path(a.out)
     voices = Path(a.voices)

@@ -28,6 +28,7 @@ edits through `scripts/fo4edit/TeenPatch_Subtitles.pas`.
    python voicemute.py --plan mute_plan.csv --voices C:\Modding\work\voices --out "C:\Modding\MO2\mods\Teen Voice Mutes" --override "C:\Modding\MO2\mods\Fallout 4 Language Filter" --dry-run
    ```
 4. **Real run**: the same with `--xwma C:\Modding\Tools\xWMAEncode.exe` instead of `--dry-run`.
+4b. **Check**: the same with `--check` added: decodes every finished file and measures each mute window (`voicemute_check.csv`); must say every file is silent.
 5. In MO2: enable **Teen Voice Mutes**, priority **above** the Language Filter.
 6. FO4Edit: `TeenPatch_Subtitles.pas` (with `subtitle_edits.tsv` in `Edit Scripts`).
 

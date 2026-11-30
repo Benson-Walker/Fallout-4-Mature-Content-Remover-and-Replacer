@@ -30,6 +30,7 @@ it myself once the tunnel (step 7) is up, and you only need to keep the tunnel o
 | 20 | Each install stage: LOOT sort + FO4Edit conflict check | You / 🔌 | 10-20 min per stage | — | No errors; every conflict explained |
 | 22 | Pre-launch check: `Start-TeenFallout4.ps1` (check only) during set-up, then `-Record` once the audit is done | 🔌 | 1 min | 1-3 min | During set-up it lists what's still missing; after `-Record`, **ALL CHECKS PASSED** |
 | 23 | Pre-launch check catches problems: switch off one mod in MO2, run the check: must say **BLOCKED**; switch it back: must pass | 🔌 | 5 min | 2 min | Blocks on the change, passes after |
+| 24 | After each build: fresh text export + survey, then `verify_build.py` (helper server); `voicemute.py --check` on the PC | 🔌 | 2 min | 15-40 min | `verify_summary.txt` RESULT: PASS; every mute window silent |
 | 21 | Baseline verify (after set-up and after every stage) | 🔌 | 1 min | 15-45 min | **UNCHANGED** |
 
 **Roughly:** 3-4 hours of your hands-on time, plus 3-6 hours of the PC working on its

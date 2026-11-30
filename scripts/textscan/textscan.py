@@ -10,6 +10,9 @@ scripts/fo4edit/TeenPatch_ExportText.pas. Reads only; writes into --out:
                   line's length; the audio step turns them into seconds + margin)
   subtitle_edits.tsv  the same lines' subtitles with the muted words as "--"
                   (read by scripts/fo4edit/TeenPatch_Subtitles.pas)
+  text_edits.tsv  every OTHER text field with such a word (terminals, notes, books,
+                  messages, names, dialogue-wheel prompts), same "--" treatment
+                  (read by scripts/fo4edit/TeenPatch_TextEdits.pas)
 
   python3 textscan.py EXPORT.tsv [EXPORT2.tsv ...] [--out DIR] [--lists DIR] [--keep-mild]
 
@@ -149,9 +152,13 @@ def main(argv=None):
 
     with open(out / "hits.csv", "w", newline="", encoding="utf-8") as hf, \
          open(out / "mute_plan.csv", "w", newline="", encoding="utf-8") as mf, \
-         open(out / "subtitle_edits.tsv", "w", newline="", encoding="utf-8") as sf:
+         open(out / "subtitle_edits.tsv", "w", newline="", encoding="utf-8") as sf, \
+         open(out / "text_edits.tsv", "w", newline="", encoding="utf-8") as tf:
         hw, mw, sw = csv.writer(hf), csv.writer(mf), csv.writer(sf, delimiter="\t", quoting=csv.QUOTE_NONE, escapechar="\\")
         sw.writerow(["plugin", "local_id", "response", "new_text"])
+        tw = csv.writer(tf, delimiter="\t", quoting=csv.QUOTE_NONE, escapechar="\\")
+        tw.writerow(["sig", "plugin", "local_id", "field", "new_text"])
+        n_text_edits = 0
         hw.writerow(["kind", "plugin", "local_id", "editor_id", "context", "response",
                      "category", "confidence", "match", "text"])
         mw.writerow(["plugin", "local_id", "response", "whole_line", "windows", "matches"])
@@ -171,6 +178,11 @@ def main(argv=None):
                 hw.writerow([kind, row.get("plugin", ""), row.get("local_id", ""), row.get("editor_id", ""),
                              row.get("context", ""), row.get("response", ""), cat,
                              "sure" if sure else "review", m, text])
+            if kind != "INFO" and any(su and c in MUTE_CATEGORIES for s, e, c, su, m in hits):
+                sig, field = ("INFO", "RNAM") if kind == "PROMPT" else (kind, row.get("context", ""))
+                tw.writerow([sig, row.get("plugin", ""), row.get("local_id", ""), field,
+                             subtitle_text(text, hits).replace("\t", " ")])
+                n_text_edits += 1
             if kind == "INFO":
                 wins, whole = mute_windows(text, hits)
                 if wins:
@@ -195,10 +207,11 @@ def main(argv=None):
     lines += [f"  {p or '?':<34} {c:>6}" for p, c in hits_by_plugin.most_common()] or ["  none"]
     lines += ["", f"Voiced lines to mute:           {n_mute_lines}",
               f"  of which muted whole:         {n_whole}",
+              f"Other text fields to edit:      {n_text_edits}",
               f"Mute categories: {', '.join(sorted(MUTE_CATEGORIES))}"]
     (out / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
-    print(f"\nDetails (mature material) in {out}: hits.csv, mute_plan.csv, subtitle_edits.tsv")
+    print(f"\nDetails (mature material) in {out}: hits.csv, mute_plan.csv, subtitle_edits.tsv, text_edits.tsv")
     return 0
 
 

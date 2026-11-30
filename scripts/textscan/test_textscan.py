@@ -123,7 +123,9 @@ class TestEndToEnd(unittest.TestCase):
             rows = [
                 ["INFO", "Fallout4.esm", "0A0001", "TopicA", "QuestA", "1", "Morning. Lovely weather."],
                 ["INFO", "Fallout4.esm", "0A0002", "TopicA", "QuestA", "1", r("Jung gur uryy, lbh onfgneq.")],
-                ["TERM", "DLCCoast.esm", "0B0003", "TermB", "", "", r("Fbzr whaxvrf jrer urer.")],
+                ["TERM", "DLCCoast.esm", "0B0003", "TermB", "2/0|BTXT - Text", "", r("Fbzr whaxvrf jrer urer.")],
+                ["BOOK", "Fallout4.esm", "0D0005", "NoteD", "4|DESC - Description", "", r("Gung jnf n onfgneq bs n qnl.")],
+                ["PROMPT", "Fallout4.esm", "0A0002", "TopicA", "TopicA", "", r("Fuvg.")],
                 ["NPC_", "Fallout4.esm", "0C0004", "NpcC", "", "", "Settler"],
             ]
             with open(exp, "w", newline="", encoding="utf-8") as f:
@@ -133,8 +135,9 @@ class TestEndToEnd(unittest.TestCase):
             out = Path(d) / "out"
             ts.main([str(exp), "--out", str(out)])
             summary = (out / "summary.txt").read_text()
-            self.assertIn("Text entries scanned:           4", summary)
-            self.assertIn("Entries with at least one hit:  2", summary)
+            self.assertIn("Text entries scanned:           6", summary)
+            self.assertIn("Entries with at least one hit:  4", summary)
+            self.assertIn("Other text fields to edit:      2", summary)   # BOOK + PROMPT (TERM is drug talk only)
             self.assertIn("Voiced lines to mute:           1", summary)
             for word in ("bastard", "junk"):
                 self.assertNotIn(word, summary.lower())   # summary holds counts only
@@ -147,6 +150,12 @@ class TestEndToEnd(unittest.TestCase):
             self.assertEqual(len(subs), 1)
             self.assertIn("--", subs[0]["new_text"])
             self.assertNotIn(r("onfgneq"), subs[0]["new_text"].lower())
+            with open(out / "text_edits.tsv", encoding="utf-8") as f:
+                edits = {(e["sig"], e["local_id"]): e for e in csv.DictReader(f, delimiter="\t")}
+            self.assertEqual(set(edits), {("BOOK", "0D0005"), ("INFO", "0A0002")})
+            self.assertEqual(edits[("BOOK", "0D0005")]["field"], "4|DESC - Description")
+            self.assertEqual(edits[("INFO", "0A0002")]["field"], "RNAM")
+            self.assertEqual(edits[("INFO", "0A0002")]["new_text"], "--.")
 
 
 if __name__ == "__main__":

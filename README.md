@@ -31,8 +31,8 @@ Use with Mod Organizer 2!
 
   | Part | State |
   |---|---|
-  | Text scanner, voice muting, gore material blanking, white undergarments, image review (Python) | Built; **53 tests passing** on sample data and a real Fallout 4 material file |
-  | Teen Patch scripts (FO4Edit): renames, subtitles, hidden dialogue, perks, smoking, outfits, gore, undergarments, survey, text export | Written and structure-checked; first real run on a Windows PC |
+  | Text scanner, voice muting, gore material blanking, white undergarments, image review, build verifier (Python) | Built; **57 tests passing** on sample data and a real Fallout 4 material file |
+  | Teen Patch scripts (FO4Edit): renames, subtitles, other text, hidden dialogue, perks, smoking, outfits, gore, undergarments, survey, text export | Written and structure-checked; first real run on a Windows PC |
   | Windows scripts (PowerShell): inspection, backups, baseline, profile settings, image export, pre-launch check | Written and reviewed; first real run on a Windows PC |
 
   The first runs happen on a Windows PC; see [`docs/10-pc-test-plan.md`](docs/10-pc-test-plan.md).
@@ -51,7 +51,7 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
 |---|---|---|
 | Profile settings | Two lines in the Teen profile's INI (`Set-TeenProfileGore.ps1`) | Turns off dismemberment, combat blood and blood on the screen |
 | External mods | The [recommended mods](#current-status), each reviewed in `reviews/` | Kill cameras, base-game swearing (voice + text), wound marks, leftover blood |
-| **Teen Patch** (`TeenPatch.esp`) | One plugin, built by our FO4Edit scripts in `scripts/fo4edit/` | Renames alcohol and tobacco; subtitles with muted words as `--`; hides flirt and romance options; locks and empties the Cannibal perk; blocks smoking animations; swaps revealing clothing for modest clothing already in the game; switches off placed gore; points the game's "skins" (unclothed bodies) at the white undergarments |
+| **Teen Patch** (`TeenPatch.esp`) | One plugin, built by our FO4Edit scripts in `scripts/fo4edit/` | Renames alcohol and tobacco; subtitles and every other text (terminals, notes, names) with muted words as `--`; hides flirt and romance options; locks and empties the Cannibal perk; blocks smoking animations; swaps revealing clothing for modest clothing already in the game; switches off placed gore; points the game's "skins" (unclothed bodies) at the white undergarments |
 | **Teen Voice Mutes** | Loose voice files, built by `scripts/voicemute/` | The same voice lines with a silent window where a swear, slur or sexual word was. Lip-sync and length unchanged |
 | **Teen Gore Blanks** | Loose material files, built by `scripts/gore/` | Gore materials made invisible at their original paths. This also reaches gore baked into the game's merged scenery meshes |
 | **Teen Undergarments** | White copies of an existing garment (model, material, texture), built by `scripts/undergarments/` | What an unclothed body looks like after looting or trading: plain white undergarments instead of painted-on underwear (adults, children, non-feral ghouls) |
@@ -71,8 +71,9 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
                            voicemute.py    -> Teen Voice Mutes
                            gore_blank.py   -> Teen Gore Blanks
                            build_undergarments.py -> Teen Undergarments
- 5. CHECK (offline)        LOOT, FO4Edit conflicts, re-scan with everything on,
-                           baseline = original game unchanged
+ 5. CHECK (offline)        verify_build.py on a fresh export + survey: every change
+                           landed; voicemute --check measures the silence; LOOT,
+                           FO4Edit conflicts; baseline = original game unchanged
  6. REMAINING LIST         what's still there, by type and place (no spoilers),
                            plus a confidence report; the player decides
  7. RECORD + PLAY          the audited state is recorded; Start-TeenFallout4.ps1
@@ -96,7 +97,7 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
   session, and `Backup-TeenMods.ps1` copies the Teen Patch, the other Teen mods and the profile
   before each build session. The scripts only ever add to `TeenPatch.esp` (never recreate or
   wipe it), and the patch can be rebuilt from the scripts and lists in this repo.
-- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 53 tests, passing). The FO4Edit and
+- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 57 tests, passing). After every build, `scripts/verify/verify_build.py` checks each change independently (`docs/11-verification.md`). The FO4Edit and
   PowerShell scripts get tested on the first Windows run (`docs/10-pc-test-plan.md`).
 
 ### What it can't do
@@ -152,6 +153,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 | `docs/07-candidate-mod-list.md` | Researched candidate mods + gaps (nothing approved yet) |
 | `docs/08-release-plan.md` | Version 1 (base game + workshops), then the add-ons |
 | `docs/09-pc-setup-guide.md` | New PC → ready Teen profile, step by step, game never started |
+| `docs/11-verification.md` | How each piece is proven to work (tests → PC checks → in game), with a log |
 | `docs/10-pc-test-plan.md` | Every check on the PC, who runs it, rough times |
 | `docs/content-standard.md` | What "Teen" means for this project |
 | `docs/teen-patch-chem-names.md` | The alcohol and tobacco names |
@@ -169,6 +171,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 | `scripts/voicemute/` | Mutes the planned windows in voice files, as a separate mod |
 | `scripts/gore/` | Makes gore materials invisible (reaches gore inside merged meshes), as a separate mod |
 | `scripts/undergarments/` | White undergarments for unclothed bodies, as a separate mod |
+| `scripts/verify/` | Checks independently that every change landed (fresh export + survey after the build) |
 | `scripts/imagereview/` | Contact sheets (numbered thumbnails) for reviewing textures and video frames |
 | `environment/`, `quarantine/`, `backups/` | Local outputs and downloads (contents not tracked) |
 

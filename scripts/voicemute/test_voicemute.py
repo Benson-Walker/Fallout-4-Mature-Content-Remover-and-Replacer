@@ -172,6 +172,27 @@ class TestEndToEnd(unittest.TestCase):
             self.assertEqual(sorted(r["status"] for r in rows),
                              ["muted", "muted", "no voice file (unvoiced?)"])
 
+    def test_check_mode_measures_silence(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            voices, out = d / "voices", d / "out"
+            p = voices / "Sound/Voice/Fallout4.esm/NPCMTest/000566B8_1.fuz"
+            p.parent.mkdir(parents=True)
+            p.write_bytes(vm.build_fuz(LIP, FakeXwma().encode(make_wav(2.0))))
+            plan = d / "plan.csv"
+            with open(plan, "w", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(["plugin", "local_id", "response", "whole_line", "windows", "matches"])
+                w.writerow(["Fallout4.esm", "0566B8", "1", "no", "0.400-0.500", "x"])
+            vm.main(["--plan", str(plan), "--voices", str(voices), "--out", str(out)], codec=FakeXwma())
+            self.assertEqual(vm.main(["--plan", str(plan), "--voices", str(voices), "--out", str(out), "--check"],
+                                     codec=FakeXwma()), 0)
+            # an UNmuted file in the output must be caught
+            q = out / "Sound/Voice/Fallout4.esm/NPCMTest/000566B8_1.fuz"
+            q.write_bytes(vm.build_fuz(LIP, FakeXwma().encode(make_wav(2.0))))
+            self.assertEqual(vm.main(["--plan", str(plan), "--voices", str(voices), "--out", str(out), "--check"],
+                                     codec=FakeXwma()), 1)
+
     def test_out_inside_voices_refused(self):
         with tempfile.TemporaryDirectory() as d:
             v = Path(d) / "voices"
