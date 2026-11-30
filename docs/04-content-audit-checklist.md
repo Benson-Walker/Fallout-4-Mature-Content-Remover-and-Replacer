@@ -158,4 +158,5 @@ chatter and combat lines.
 
 ## 4.4 What is NOT covered (honest list)
 
-Filled in at the end: everything still above the standard, with where it is and why.
+Generated: the remaining list (`docs/12-pre-launch-reports.md`): everything still above
+the standard, by type and kind of place, with the details behind an id in `spoilers/`.

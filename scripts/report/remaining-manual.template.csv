@@ -1,0 +1,7 @@
+tier,type,dlc,place,group,why,details
+2,Story themes,Base game,the main story and some quests,unavoidable,"Dark themes are softened, not removed (content standard T1-T3)",
+2,Scripted violence (no gore),Base game,a few story scenes,unavoidable,Can't be cut without breaking the story; the gore settings remove blood; heads-up cues given,
+2,Combat,Base game,everywhere,by design,Shooting and fighting stay (Teen allows violence),
+2,Chems and addiction,Base game,items and effects,by design,Kept by your choice (decision 8): addiction discourages use,
+2,Alcohol and drunk effects,Base game,items and effects,by design,Kept by your choice (decision 9); renamed,
+2,Mild innuendo without keywords,Base game,dialogue,softened,A word scan can't see meaning; only flagged lines get the reading pass,

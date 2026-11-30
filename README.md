@@ -31,7 +31,7 @@ Use with Mod Organizer 2!
 
   | Part | State |
   |---|---|
-  | Text scanner, voice muting, gore material blanking, white undergarments, image review, build verifier (Python) | Built; **57 tests passing** on sample data and a real Fallout 4 material file |
+  | Text scanner, voice muting, gore material blanking, white undergarments, image review, build verifier, report generator (Python) | Built; **62 tests passing** on sample data and a real Fallout 4 material file |
   | Teen Patch scripts (FO4Edit): renames, subtitles, other text, hidden dialogue, perks, smoking, outfits, gore, undergarments, survey, text export | Written and structure-checked; first real run on a Windows PC |
   | Windows scripts (PowerShell): inspection, backups, baseline, profile settings, image export, pre-launch check | Written and reviewed; first real run on a Windows PC |
 
@@ -74,8 +74,9 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
  5. CHECK (offline)        verify_build.py on a fresh export + survey: every change
                            landed; voicemute --check measures the silence; LOOT,
                            FO4Edit conflicts; baseline = original game unchanged
- 6. REMAINING LIST         what's still there, by type and place (no spoilers),
-                           plus a confidence report; the player decides
+ 6. REMAINING LIST         make_reports.py: what's still there, by type and place
+                           (no spoilers), plus a confidence report with a verdict;
+                           the player decides
  7. RECORD + PLAY          the audited state is recorded; Start-TeenFallout4.ps1
                            compares the PC with it before every session and
                            refuses to start the game on ANY difference
@@ -97,7 +98,7 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
   session, and `Backup-TeenMods.ps1` copies the Teen Patch, the other Teen mods and the profile
   before each build session. The scripts only ever add to `TeenPatch.esp` (never recreate or
   wipe it), and the patch can be rebuilt from the scripts and lists in this repo.
-- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 57 tests, passing). After every build, `scripts/verify/verify_build.py` checks each change independently (`docs/11-verification.md`). The FO4Edit and
+- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 62 tests, passing). After every build, `scripts/verify/verify_build.py` checks each change independently (`docs/11-verification.md`). The FO4Edit and
   PowerShell scripts get tested on the first Windows run (`docs/10-pc-test-plan.md`).
 
 ### What it can't do
@@ -153,6 +154,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 | `docs/07-candidate-mod-list.md` | Researched candidate mods + gaps (nothing approved yet) |
 | `docs/08-release-plan.md` | Version 1 (base game + workshops), then the add-ons |
 | `docs/09-pc-setup-guide.md` | New PC → ready Teen profile, step by step, game never started |
+| `docs/12-pre-launch-reports.md` | The remaining list + confidence report read before the first launch (generated) |
 | `docs/11-verification.md` | How each piece is proven to work (tests → PC checks → in game), with a log |
 | `docs/10-pc-test-plan.md` | Every check on the PC, who runs it, rough times |
 | `docs/content-standard.md` | What "Teen" means for this project |
@@ -171,6 +173,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 | `scripts/voicemute/` | Mutes the planned windows in voice files, as a separate mod |
 | `scripts/gore/` | Makes gore materials invisible (reaches gore inside merged meshes), as a separate mod |
 | `scripts/undergarments/` | White undergarments for unclothed bodies, as a separate mod |
+| `scripts/report/` | Generates the remaining list and the confidence report |
 | `scripts/verify/` | Checks independently that every change landed (fresh export + survey after the build) |
 | `scripts/imagereview/` | Contact sheets (numbered thumbnails) for reviewing textures and video frames |
 | `environment/`, `quarantine/`, `backups/` | Local outputs and downloads (contents not tracked) |

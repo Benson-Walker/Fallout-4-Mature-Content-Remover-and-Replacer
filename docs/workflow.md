@@ -103,6 +103,8 @@ Per stage:
 
 - [ ] Lanes A and B of `04-content-audit-checklist.md` run on the full modded
       profile (base game, every DLC, Creations). Every hit is fixed, or listed.
+- [ ] Generate the two documents (`docs/12-pre-launch-reports.md`): the remaining list and
+      the confidence report. The verdict must say **READY FOR YOUR DECISION**.
 - [ ] You get the **remaining list**, spoiler-free: everything above the Teen line
       that is still there, each item with its id, type, base game or DLC, kind of place,
       group (removed / softened / avoidable / unavoidable) and why it couldn't be

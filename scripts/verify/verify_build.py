@@ -12,13 +12,15 @@ whichever inputs exist; each enables its checks. Runs on the helper server.
       [--undergarments teen-patch-undergarments.txt]
       [--mute-plan mute_plan.csv --voice-report voicemute_report.csv] [--lists DIR]
 
-Writes DIR/verify_summary.txt (counts only: spoiler-free, fine to read) and
+Writes DIR/verify_summary.txt (counts only: spoiler-free, fine to read),
+DIR/verify_results.json (the same, for scripts/report/make_reports.py) and
 DIR/verify_details.csv (what failed and where: mature material, stays in spoilers/).
 Exit code 0 = no FAIL, 1 = at least one FAIL, 2 = nothing was checked (not a pass).
 """
 
 import argparse
 import csv
+import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -278,6 +280,10 @@ def main(argv=None):
     else:
         lines += ["", f"RESULT: {'FAIL' if n_fail else 'PASS'} ({len(rep.checks)} checks, {n_fail} failed)"]
     (out / "verify_summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / "verify_results.json").write_text(json.dumps({
+        "checks": [{"name": n, "status": s, "summary": t,
+                    "problems": sum(1 for d in rep.details if d[0] == n)} for n, s, t in rep.checks]
+    }, indent=2), encoding="utf-8")
     with open(out / "verify_details.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["check", "status", "where", "what"])
