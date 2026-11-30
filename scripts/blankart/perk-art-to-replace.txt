@@ -1,5 +1,6 @@
-# Perk pictures to replace (decision 23). Your art goes on the perk chart; the Pip-Boy
-# animations use the Vault Boy thumbs-up (PerkClip_Default.swf) unless your art is used there too.
+# Perk pictures to replace (decisions 23, 25): all with the Vault Boy thumbs-up.
+# Pip-Boy: animated (PerkClip_Default.swf under each perk's clip name, blank_art.py perk).
+# Perk chart (still images inside LevelUpMenu.swf): a still of the same thumbs-up, via JPEXS.
 # The animation file names (PerkClip_<id>.swf) come from the survey (TeenSurvey_perks.csv, clip=).
 Cannibal (now "Impossible Antics")
 Bloody Mess

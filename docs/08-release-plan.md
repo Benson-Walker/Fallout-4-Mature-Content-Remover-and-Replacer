@@ -49,7 +49,7 @@ be added to an existing save, so a version 1 playthrough carries on into version
 | Subtitles matching the mutes | Built (`TeenPatch_Subtitles.pas` + scanner output) |
 | Swearing in terminals, notes, books, messages, names, prompts | Built (`TeenPatch_TextEdits.pas` + the scanner's `text_edits.tsv`). Gap found while building the checker |
 | Independent check of every change | Built: `scripts/verify/verify_build.py` + `voicemute.py --check` (`docs/11-verification.md`) |
-| Videos and perk-card art | Decided: Strength / Endurance / Luck stat videos replaced (decision 24); 5 blood/graphic perk-chart pictures replaced with the player's art (decision 23); failing Pip-Boy perk animations → thumbs-up. Story videos and cutscenes kept, judged by a person the player chooses (decision 22). Tools: `scripts/blankart/` (6 tests) |
+| Videos and perk-card art | Decided: Strength / Endurance / Luck stat videos replaced (decision 24); 5 blood/graphic perks show the Vault Boy thumbs-up, animated in the Pip-Boy and still on the chart (decisions 23, 25); failing Pip-Boy perk animations → thumbs-up. Story videos and cutscenes kept, judged by a person the player chooses (decision 22). Tools: `scripts/blankart/` (6 tests) |
 | Loading screens: 3D models removed (listed ones, or all) | Built: `TeenPatch_LoadScreens.pas` (draft). Your call: all, or only those failing the review |
 
 **Starting the game:** only through `Start-TeenFallout4.ps1 -Launch` (decision 17).

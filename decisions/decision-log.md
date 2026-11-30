@@ -36,10 +36,12 @@ or irreversible steps are only taken after a line here.
 | 23 | 2026-11-30 | Perk pictures | The **blood and graphic** perk pictures go: **Cannibal (Impossible Antics), Bloody Mess, Better Criticals, Critical Banker, Penetrator**. On the perk chart, the player's own replacement art (edited into `LevelUpMenu.swf` with JPEXS); their Pip-Boy animations use the Vault Boy thumbs-up (decision 21) unless the player's art is used there too. Mister Sandman, Lady Killer, Ghoulish and the rest stay | User | `scripts/blankart/perk-art-to-replace.txt` |
 | 24 | 2026-11-30 | Stat videos | Only the gory ones go: **Strength, Endurance, Luck** get replaced (the player may make replacement videos; until then a 1-second black clip). The other four stay, so the "never play at startup" setting is **not** used. Each stat already has an in-game text description | User | Reverses that part of 21/22 |
 
+| 25 | 2026-11-30 | Perk pictures | No player art: the 5 blood/graphic perks show the **Vault Boy thumbs-up** everywhere: animated in the Pip-Boy (the game's `PerkClip_Default.swf`), and on the perk chart (still images, so a still of the same thumbs-up, taken from the game's own art, replaces each picture in `LevelUpMenu.swf` with JPEXS) | User | Replaces the art part of decision 23 |
+
 ## Open decisions
 
 - [ ] Base garment for the white undergarments (after the image review)
-- [ ] Replacement art for the 5 perk pictures and (optional) videos for Strength / Endurance / Luck: the player's
+- [ ] (Optional) the player's own videos for Strength / Endurance / Luck; 1-second black clips until then
 
 
 - [ ] Content standard levels (`docs/content-standard.md`)
