@@ -61,10 +61,10 @@ python3 scripts/report/make_reports.py --verify spoilers/scans/verify \
 Synthetic, from the tests' "everything failed" world. Only the format is real:
 
 ```
-## Tier 1: must be gone (12)
+## Tier 1: must be gone (13)
 | R001 | Flirting           | Base game | a dialogue choice      | not fixed | still selectable |
 | R002 | Gore props         | Base game | a placed object        | not fixed | still visible |
-| R012 | Gore in scenery    | —         | scenery shared with normal models | flagged | can't be blanked without hiding ordinary things too |
+| R013 | Gore in scenery    | —         | scenery shared with normal models | flagged | can't be blanked without hiding ordinary things too |
 
 Verdict: NOT READY.
 | Gore props and decorations | Low  | FAIL: listed props … / WARN: shared materials … | gore image review: not done yet |
