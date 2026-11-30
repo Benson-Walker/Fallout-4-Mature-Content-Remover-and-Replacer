@@ -64,7 +64,7 @@ AREAS = [
     ("Combat gore, blood and kill cameras", [], ["profile gore settings", "kill-camera mod checked"]),
     ("Cannibalism", ["Perks"], []),
     ("Smoking", ["Smoking"], []),
-    ("Videos and perk-card art", [], ["video and perk-card review"]),
+    ("Videos, perk cards and loading screens", [], ["video and perk-card review", "loading screens handled"]),
     ("Alcohol and tobacco names", ["Alcohol and tobacco names"], []),
 ]
 GROUP_ORDER = {"not fixed": 0, "flagged": 1, "avoidable": 2, "softened": 3, "unavoidable": 4, "by design": 5}

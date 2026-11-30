@@ -6,9 +6,10 @@
     Sets, in the MO2 profile's fallout4.ini:
         [General]       bDisableAllGore=1        (no dismemberment / combat blood)
         [ScreenSplatter] bBloodSplatterEnabled=0  (no blood on the screen)
+        [General]       fChancesToPlayAlternateIntro=0  (the stat videos never play at startup)
     Refuses to edit anything under Documents\My Games\Fallout4 (your original INIs).
     Backs the file up next to itself first (fallout4.ini.bak-<time>). Safe to run again.
-    Use -Undo to put both settings back to the game's defaults.
+    Use -Undo to put the settings back to the game's defaults.
 
 .EXAMPLE
     .\Set-TeenProfileGore.ps1 -ProfilePath 'D:\Modding\MO2\profiles\Teen Conversion'
@@ -38,7 +39,7 @@ if (-not (Test-Path -LiteralPath $ini)) {
 }
 
 if ($Undo) { $want = @{ 'General|bDisableAllGore' = '0'; 'ScreenSplatter|bBloodSplatterEnabled' = '1' } }
-else       { $want = @{ 'General|bDisableAllGore' = '1'; 'ScreenSplatter|bBloodSplatterEnabled' = '0' } }
+else       { $want = @{ 'General|bDisableAllGore' = '1'; 'ScreenSplatter|bBloodSplatterEnabled' = '0'; 'General|fChancesToPlayAlternateIntro' = '0' } }
 
 $lines = New-Object System.Collections.Generic.List[string]
 foreach ($l in [IO.File]::ReadAllLines($ini)) { $lines.Add($l) }
@@ -69,6 +70,19 @@ function Set-IniValue([string]$Section, [string]$Key, [string]$Value) {
     return "added $Key=$Value to [$Section]"
 }
 
+function Remove-IniValue([string]$Section, [string]$Key) {
+    $cur = ''
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        $t = $lines[$i].Trim()
+        if ($t -match '^\[(.+)\]$') { $cur = $Matches[1]; continue }
+        if ($cur -ieq $Section -and $t -match "^$([regex]::Escape($Key))\s*=") {
+            $lines.RemoveAt($i)
+            return "removed [$Section] $Key (back to the game's default)"
+        }
+    }
+    return "[$Section] $Key not set"
+}
+
 $backup = "$ini.bak-$(Get-Stamp)"
 Copy-Item -LiteralPath $ini -Destination $backup
 $results = @()
@@ -76,6 +90,7 @@ foreach ($k in $want.Keys) {
     $parts = $k.Split('|')
     $results += Set-IniValue $parts[0] $parts[1] $want[$k]
 }
+if ($Undo) { $results += Remove-IniValue 'General' 'fChancesToPlayAlternateIntro' }
 [IO.File]::WriteAllLines($ini, $lines, (New-Object Text.UTF8Encoding $false))
 
 Write-Host "Profile INI: $ini"

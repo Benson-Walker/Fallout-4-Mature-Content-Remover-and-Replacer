@@ -17,6 +17,7 @@ is their test. Neither script starts the game.
 | `TeenPatch_Outfits.pas` + `teen-patch-outfits.txt` | DRAFT: swaps revealing clothing for modest vanilla clothing in outfits, leveled lists, characters, containers and placed copies | `TeenPatch.esp` only |
 | `TeenPatch_Undergarments.pas` + `teen-patch-undergarments.txt` | DRAFT: skins (unclothed bodies) use the white undergarment models (decision 20) | `TeenPatch.esp` only (one new addon record per skin) |
 | `TeenPatch_TextEdits.pas` | Puts the scanner's `--` edits into every OTHER text field (terminals, notes, books, messages, names, prompts) | `TeenPatch.esp` only |
+| `TeenPatch_LoadScreens.pas` + `teen-patch-loadscreens.txt` | DRAFT: removes loading screens' 3D models (all, or the listed ones) | `TeenPatch.esp` only |
 | `TeenPatch_Survey.pas` | Read-only survey: sizes the gore, outfits, smoking, perks and dialogue jobs | `TeenSurvey_summary.txt` (**counts only, spoiler-free**) + `TeenSurvey_*.csv` detail files (**spoilers**: move to `spoilers/scans/` unopened). Changes nothing |
 
 ## How to run (on the PC, through MO2's Teen profile)

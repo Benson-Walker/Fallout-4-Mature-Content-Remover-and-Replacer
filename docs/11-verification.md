@@ -29,7 +29,8 @@ Nothing in this table is verified yet: the PC hasn't arrived (2026-11-30).
 | Gore props (outside merged meshes) | `verify_build.py` on a fresh survey | None of the listed props still on (except the "manual look" list) | ✅ | ☐ | ☐ |
 | Gore materials (inside merged meshes) | `gore_blank.py` report + one blanked material opened in Material Editor | Blanked or listed as shared (those go on the remaining list) | ✅ | ☐ | ☐ invisible in the scenery |
 | White undergarments | `verify_build.py` on a fresh survey; models opened in a mesh viewer (NifSkope) | Every listed skin uses the new part; models open with the `_W` materials | ✅ | ☐ | ☐ look on a moving body |
-| Videos and perk cards | Contact-sheet review of the exported frames | Every failing one replaced or skipped | ✅ (sheets) | ☐ | — |
+| Videos and perk cards | Contact-sheet review of the exported frames; stat videos off (pre-launch check); blanks in the Teen Blank Art mod | Every failing one replaced or switched off | ✅ (sheets, blanks) | ☐ | — |
+| Loading screens | FO4Edit: listed (or all) loading screens have no model in the winning version | No model left where decided | — | ☐ | — |
 | External mods | Review file + file check at download (contents, masters) + LOOT/FO4Edit conflicts | No missing masters; every conflict explained | — | ☐ | — |
 | Pre-launch check | Test plan row 23: switch one mod off → must BLOCK; switch back → must pass | Blocks, then passes | — | ☐ | — |
 | Save backups | `-Launch` output + compare a backup folder with the saves | Every file matches | — | ☐ | — |

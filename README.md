@@ -31,8 +31,8 @@ Use with Mod Organizer 2!
 
   | Part | State |
   |---|---|
-  | Text scanner, voice muting, gore material blanking, white undergarments, image review, build verifier, report generator (Python) | Built; **62 tests passing** on sample data and a real Fallout 4 material file |
-  | Teen Patch scripts (FO4Edit): renames, subtitles, other text, hidden dialogue, perks, smoking, outfits, gore, undergarments, survey, text export | Written and structure-checked; first real run on a Windows PC |
+  | Text scanner, voice muting, gore material blanking, white undergarments, image review, blank art, build verifier, report generator (Python) | Built; **67 tests passing** on sample data and a real Fallout 4 material file |
+  | Teen Patch scripts (FO4Edit): renames, subtitles, other text, hidden dialogue, perks, smoking, outfits, gore, undergarments, loading screens, survey, text export | Written and structure-checked; first real run on a Windows PC |
   | Windows scripts (PowerShell): inspection, backups, baseline, profile settings, image export, pre-launch check | Written and reviewed; first real run on a Windows PC |
 
   The first runs happen on a Windows PC; see [`docs/10-pc-test-plan.md`](docs/10-pc-test-plan.md).
@@ -49,11 +49,12 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
 
 | Layer | What it is | What it does |
 |---|---|---|
-| Profile settings | Two lines in the Teen profile's INI (`Set-TeenProfileGore.ps1`) | Turns off dismemberment, combat blood and blood on the screen |
+| Profile settings | Three lines in the Teen profile's INI (`Set-TeenProfileGore.ps1`) | Turns off dismemberment, combat blood and blood on the screen, and stops the stat videos playing at startup |
 | External mods | The [recommended mods](#current-status), each reviewed in `reviews/` | Kill cameras, base-game swearing (voice + text), wound marks, leftover blood |
 | **Teen Patch** (`TeenPatch.esp`) | One plugin, built by our FO4Edit scripts in `scripts/fo4edit/` | Renames alcohol and tobacco; subtitles and every other text (terminals, notes, names) with muted words as `--`; hides flirt and romance options; locks and empties the Cannibal perk; blocks smoking animations; swaps revealing clothing for modest clothing already in the game; switches off placed gore; points the game's "skins" (unclothed bodies) at the white undergarments |
 | **Teen Voice Mutes** | Loose voice files, built by `scripts/voicemute/` | The same voice lines with a silent window where a swear, slur or sexual word was. Lip-sync and length unchanged |
 | **Teen Gore Blanks** | Loose material files, built by `scripts/gore/` | Gore materials made invisible at their original paths. This also reaches gore baked into the game's merged scenery meshes |
+| **Teen Blank Art** | Loose files, built by `scripts/blankart/` | Same-length black videos and the game's own default perk animation, for anything failing the image review (the stat videos are simply switched off by a profile setting) |
 | **Teen Undergarments** | White copies of an existing garment (model, material, texture), built by `scripts/undergarments/` | What an unclothed body looks like after looting or trading: plain white undergarments instead of painted-on underwear (adults, children, non-feral ghouls) |
 
 ### The pipeline
@@ -98,7 +99,7 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
   session, and `Backup-TeenMods.ps1` copies the Teen Patch, the other Teen mods and the profile
   before each build session. The scripts only ever add to `TeenPatch.esp` (never recreate or
   wipe it), and the patch can be rebuilt from the scripts and lists in this repo.
-- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 62 tests, passing). After every build, `scripts/verify/verify_build.py` checks each change independently (`docs/11-verification.md`). The FO4Edit and
+- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 67 tests, passing). After every build, `scripts/verify/verify_build.py` checks each change independently (`docs/11-verification.md`). The FO4Edit and
   PowerShell scripts get tested on the first Windows run (`docs/10-pc-test-plan.md`).
 
 ### What it can't do
@@ -172,6 +173,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 | `scripts/textscan/` | Scans the exported game text and plans the voice mutes |
 | `scripts/voicemute/` | Mutes the planned windows in voice files, as a separate mod |
 | `scripts/gore/` | Makes gore materials invisible (reaches gore inside merged meshes), as a separate mod |
+| `scripts/blankart/` | Blank videos and perk-card animations for anything failing the review |
 | `scripts/undergarments/` | White undergarments for unclothed bodies, as a separate mod |
 | `scripts/report/` | Generates the remaining list and the confidence report |
 | `scripts/verify/` | Checks independently that every change landed (fresh export + survey after the build) |

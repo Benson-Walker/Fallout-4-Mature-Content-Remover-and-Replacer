@@ -29,6 +29,7 @@ or irreversible steps are only taken after a line here.
 ## Open decisions
 
 - [ ] Base garment for the white undergarments (after the image review)
+- [ ] Loading screens: remove the 3D models from **all** of them, or only those failing the review
 
 
 - [ ] Content standard levels (`docs/content-standard.md`)

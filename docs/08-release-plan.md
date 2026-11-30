@@ -49,7 +49,8 @@ be added to an existing save, so a version 1 playthrough carries on into version
 | Subtitles matching the mutes | Built (`TeenPatch_Subtitles.pas` + scanner output) |
 | Swearing in terminals, notes, books, messages, names, prompts | Built (`TeenPatch_TextEdits.pas` + the scanner's `text_edits.tsv`). Gap found while building the checker |
 | Independent check of every change | Built: `scripts/verify/verify_build.py` + `voicemute.py --check` (`docs/11-verification.md`) |
-| Videos and perk-card art: reviewed from frames, failing ones blanked | Contact sheets built (`scripts/imagereview/`, 7 tests). Blank replacements made after the review |
+| Videos and perk-card art: reviewed from frames, failing ones blanked | Built: stat videos switched off by a profile setting; same-length black videos and default perk clips (`scripts/blankart/`, 5 tests) for anything failing the review |
+| Loading screens: 3D models removed (listed ones, or all) | Built: `TeenPatch_LoadScreens.pas` (draft). Your call: all, or only those failing the review |
 
 **Starting the game:** only through `Start-TeenFallout4.ps1 -Launch` (decision 17).
 

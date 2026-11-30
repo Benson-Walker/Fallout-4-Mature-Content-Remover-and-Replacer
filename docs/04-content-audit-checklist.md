@@ -89,6 +89,7 @@ standard · `✗` still present (see notes) · `F` flagged/accepted · `n/a`.
 - [ ] Pre-rendered videos (`Data\Video\*.bk2`, base and DLC): frames exported (RAD Video Tools on the PC) and **reviewed as images** by Claude, one decision per video: keep / replace with a blank video (MO2 mod, reversible) / skip via the profile INI
 - [ ] Scripted in-engine scenes with violence: listed from the quest/scene data, each one: softened by the gore settings / avoidable / flagged with a spoiler-free heads-up
 - [ ] Pip-Boy perk-card animations and loading-screen art: reviewed as images
+- [ ] Stat videos can't play (`fChancesToPlayAlternateIntro=0`, checked by the pre-launch check); other failing videos replaced by same-length blanks; failing perk cards use the default clip; loading-screen models removed as decided
 - Leads from the seven stat videos' narration (fallout.wiki transcripts, visuals still to check): Strength may end with a crushing gag (Game Informer); Endurance jokes about limb loss and eating people; Charisma has a drinking segment; Luck mentions a "bloody mess"; Perception jokes about stealing; Agility and Intelligence have cartoon fighting. No swearing in any of them
 
 ### Violence presentation (V1–V8)
