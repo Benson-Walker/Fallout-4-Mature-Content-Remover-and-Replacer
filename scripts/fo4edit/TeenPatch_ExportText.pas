@@ -1,7 +1,11 @@
 {
   Teen Patch - export all player-visible text (READ-ONLY). Changes nothing.
 
-  Writes TeenText_export.tsv into FO4Edit's "Edit Scripts" folder. It is MATURE
+  Writes TeenText_export_before.tsv or TeenText_export_after.tsv into FO4Edit's "Edit Scripts"
+  folder. "TeenText_mode.txt" there (written by the build runner) says which: "before" =
+  the text as it is WITHOUT TeenPatch.esp's changes (what the voice-mute plan must come
+  from: muted lines still need their audio fixed even once their subtitles say "--");
+  anything else = with them (what the build check reads). It is MATURE
   MATERIAL (every line of dialogue): move it to the project's spoilers/scans/
   without opening it. The scanner (scripts/textscan/textscan.py) reads it.
 
@@ -20,11 +24,31 @@
 unit userscript;
 
 const
-  OUT_NAME = 'TeenText_export.tsv';
+  MODE_FILE = 'TeenText_mode.txt';     { "before" = ignore TeenPatch.esp's changes; anything else = after }
+  PATCH_NAME = 'TeenPatch.esp';
 
 var
   sl: TStringList;
   nRows: Integer;
+  beforeMode: Boolean;
+
+{ The version the game would use: the winning one, or - in "before" mode - the winning
+  one if TeenPatch.esp didn't exist (the last override from any other plugin). }
+function Source(r: IInterface): IInterface;
+var
+  m, o: IInterface;
+  i: Integer;
+begin
+  Result := WinningOverride(r);
+  if not beforeMode then Exit;
+  if LowerCase(GetFileName(GetFile(Result))) <> LowerCase(PATCH_NAME) then Exit;
+  m := MasterOrSelf(r);
+  Result := m;
+  for i := 0 to OverrideCount(m) - 1 do begin
+    o := OverrideByIndex(m, i);
+    if LowerCase(GetFileName(GetFile(o))) <> LowerCase(PATCH_NAME) then Result := o;
+  end;
+end;
 
 function Clean(s: string): string;
 begin
@@ -109,7 +133,7 @@ begin
   for i := 0 to ElementCount(g) - 1 do begin
     r := ElementByIndex(g, i);
     if (Signature(r) = sig) and IsMaster(r) then
-      WalkText(r, WinningOverride(r), '');
+      WalkText(r, Source(r), '');
   end;
 end;
 
@@ -129,7 +153,7 @@ begin
         for j := 0 to ElementCount(cg) - 1 do begin
           info := ElementByIndex(cg, j);
           if (Signature(info) = 'INFO') and IsMaster(info) then begin
-            w := WinningOverride(info);
+            w := Source(info);
             plugin := GetFileName(GetFile(info));
             resp := ElementByName(w, 'Responses');
             if Assigned(resp) then
@@ -152,7 +176,18 @@ function Initialize: Integer;
 var
   i: Integer;
   f: IInterface;
+  mode: TStringList;
+  outName: string;
 begin
+  beforeMode := False;
+  if FileExists(ScriptsPath + MODE_FILE) then begin
+    mode := TStringList.Create;
+    mode.LoadFromFile(ScriptsPath + MODE_FILE);
+    if mode.Count > 0 then beforeMode := LowerCase(Trim(mode[0])) = 'before';
+    mode.Free;
+  end;
+  if beforeMode then outName := 'TeenText_export_before.tsv' else outName := 'TeenText_export_after.tsv';
+  AddMessage('Export mode: ' + outName);
   sl := TStringList.Create;
   sl.Add('kind' + #9 + 'plugin' + #9 + 'local_id' + #9 + 'editor_id' + #9 + 'context' + #9 + 'response' + #9 + 'text');
   nRows := 0;
@@ -168,8 +203,8 @@ begin
     ExportGroup(f, 'KEYM'); ExportGroup(f, 'AMMO'); ExportGroup(f, 'MGEF');
     ExportGroup(f, 'SPEL'); ExportGroup(f, 'FLOR');
   end;
-  sl.SaveToFile(ScriptsPath + OUT_NAME);
-  AddMessage(IntToStr(nRows) + ' text entries exported to ' + ScriptsPath + OUT_NAME);
+  sl.SaveToFile(ScriptsPath + outName);
+  AddMessage(IntToStr(nRows) + ' text entries exported to ' + ScriptsPath + outName);
   AddMessage('Mature material: move it to spoilers/scans/ without opening it.');
   sl.Free;
   Result := 0;

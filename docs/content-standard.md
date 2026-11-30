@@ -1,6 +1,6 @@
 # Content standard — what "Teen" means here
 
-**Status: DRAFT, needs your sign-off.** Decision 4 set V2, S5, D1, D2 and D5; the goal is "a comfortable T most parents would accept" (record it in `decisions/decision-log.md`).
+**Status: decided** (decisions 4, 8-10, 14-16, 18-20, 23-25). The goal: "a comfortable T most parents would accept". Tier 1 / Tier 2: see below (record it in `decisions/decision-log.md`).
 
 ESRB Teen generally allows violence, some blood, crude humour, minimal
 suggestive themes, simulated gambling and/or infrequent strong language.
@@ -15,25 +15,25 @@ all combat. Each line below needs a level:
 - **Remove**: take out where technically possible
 - **Flag**: can't be changed reliably; document it and accept or avoid it
 
-| # | Area | Proposed level | Notes / your call |
+| # | Area | Level | Notes |
 |---|---|---|---|
 | V1 | Combat itself (shooting humans, robots, creatures) | Keep | It's the core of the game |
 | V2 | Blood (hit spray, decals, screen splatter) | **Remove** (decision 4) | |
-| V3 | Dismemberment, exploding bodies, gibs, "Bloody Mess" | Remove | |
-| V4 | Kill-cams / slow-motion death close-ups (VATS, criticals) | Reduce | Gameplay setting vs mod |
+| V3 | Dismemberment, exploding bodies, gibs, "Bloody Mess" | **Remove** | Gore setting; Bloody Mess keeps its bonus (decision 15) and shows the thumbs-up (25) |
+| V4 | Kill-cams / slow-motion death close-ups (VATS, criticals) | **Remove** (decision 14: M018) | Slow motion itself stays |
 | V5 | Gore set dressing (body parts, meat bags, hung corpses, head piles) | Remove | Placed everywhere, base game and every DLC |
-| V6 | Cannibalism (Cannibal perk, related content) | Remove | |
+| V6 | Cannibalism (Cannibal perk, related content) | **Remove** | Perk stripped and locked as "Impossible Antics" (16), thumbs-up picture (25) |
 | V7 | Torture / sadism | Remove | |
 | V8 | Execution of non-hostile NPCs by player choice | Flag | Quest-critical in places |
 | L1 | Strong profanity in subtitles / text | Remove | Changeable in plugins |
 | L1m | Mild language (damn, hell, crap) | **Remove** (decision 19) | Muted and `--` like strong language |
 | L2 | Strong profanity in **voiced audio** | **Mute** the estimated window around each word (decision 10) | Every DLC included |
 | L3 | Slurs | Remove | |
-| L4 | Graffiti and sign textures | Reduce | Textures |
-| S1 | Romance with companions | Reduce | Affinity ending without "sleep together" lines? |
-| S2 | Sexual dialogue / innuendo (incl. Charisma flirt checks) | Reduce | |
+| L4 | Graffiti and sign textures | **Remove** words above the line (decision 18, Tier 1) | Image review; such materials made invisible with `scripts/gore/gore_blank.py` (same tool, any material) |
+| S1 | Romance with companions | **Remove** (hidden) | Flirt/romance options hidden; Lover's Embrace unreachable |
+| S2 | Sexual dialogue / innuendo (incl. Charisma flirt checks) | **Remove** where found (Tier 1); mild innuendo without keywords is Tier 2 (decision 18) | Scanner + reading pass |
 | S3 | Implied sexual encounters (fade-to-black, "Lover's Embrace") | Remove | |
-| S4 | Suggestive posters, pin-ups, magazine covers, skeleton set-ups | Reduce | Textures + placed refs |
+| S4 | Suggestive posters, pin-ups, magazine covers, skeleton set-ups | **Remove** (Tier 1) | Image review; poster mods or material blanking |
 | S5 | Revealing or skimpy outfits | **Replace** (decision 4) | Swap for modest clothing |
 | S6 | Unclothed bodies (after looting/trading) | **Replace** the painted-on underwear with white undergarments (decision 20) | Humans m/f, children, non-feral ghouls if needed |
 | D1 | Chems: names, icons, use animations/sounds | **Keep** (decision 8) | Fictional names, judged harmless |
@@ -42,7 +42,7 @@ all combat. Each line below needs a level:
 | D5 | Drunk effects and alcohol addiction | **Keep** (decision 9) | Discourages drinking |
 | D4 | Drug-use dialogue and quest content | **Remove where possible** (decision 8) | Story-critical parts get flagged |
 | T1 | Slavery, child endangerment, suicide references, abuse back-stories | Reduce / Flag | Some are required by the story; removing them breaks quests |
-| T2 | Terminal and holotape text with mature material | Reduce | Text, so it can be scanned |
+| T2 | Terminal and holotape text with mature material | **Remove** Tier 1 words (text edits); themes Tier 2 | `TeenPatch_TextEdits.pas` |
 | T3 | Horror / disturbing imagery | Keep / Reduce | Teen allows some |
 
 ## Two tiers (decision 18)

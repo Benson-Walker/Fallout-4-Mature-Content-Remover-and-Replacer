@@ -35,13 +35,8 @@ next gate without it. ⚠ marks steps that need your explicit approval first.
 
 ## Gate 2 — Isolated mod setup ⚠ (decided: B, in place: decision 7)
 
-Choose one (recommendation in `platform-notes.md` §"Isolation"):
-
-- **A. Stock Game copy** (recommended): copy the game folder to a separate
-  location and point the mod manager at the copy. The original is never touched,
-  and Steam updates can't change the copy's version under you. Needs the free disk space.
-- **B. In place with a virtual file system** (MO2 on Windows): Data is
-  virtualised, but script-extender files have to go in the game root.
+**Decided: B, in place with MO2's virtual file system (decision 7).** The Stock Game copy
+stays possible if a second SSD is added later (`platform-notes.md` §"Isolation").
 
 Then:
 - [ ] Portable MO2 instance outside the game folder, a new profile

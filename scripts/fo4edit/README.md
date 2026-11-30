@@ -8,7 +8,7 @@ is their test. Neither script starts the game.
 | `TeenPatch_ListAlcoholTobacco.pas` | Step 1: lists every alcohol and tobacco item with its exact name, plugin and id | `TeenPatch_alcohol_tobacco.csv` only. **Changes nothing in the game data** |
 | `TeenPatch_Rename.pas` | Step 2: gives them the names in `teen-patch-names.txt` | `TeenPatch.esp` only (created if missing). Never touches the game's own files |
 | `teen-patch-names.txt` | The rename list (decision 9) | — |
-| `TeenPatch_ExportText.pas` | Read-only: exports every dialogue line, prompt and text field for the scanner (`scripts/textscan/`) | `TeenText_export.tsv` (**mature material**: to `spoilers/scans/` unopened). Changes nothing |
+| `TeenPatch_ExportText.pas` | Read-only: exports every dialogue line, prompt and text field for the scanner (`scripts/textscan/`) | `TeenText_export_before.tsv` / `_after.tsv` (**mature material**: to `spoilers/scans/` unopened). Changes nothing |
 | `TeenPatch_Subtitles.pas` | Puts the scanner's `--` subtitle edits (matching the voice mutes) into the patch | `TeenPatch.esp` only. Messages show ids and counts, no dialogue text |
 | `TeenPatch_HideDialogue.pas` + `teen-patch-hide-dialogue.txt` | DRAFT: hides flirt/romance options (never-true condition) | `TeenPatch.esp` only |
 | `TeenPatch_Perks.pas` + `teen-patch-perks.txt` | DRAFT: strips Cannibal's effects, new names/descriptions for perks you pick | `TeenPatch.esp` only |
@@ -21,6 +21,10 @@ is their test. Neither script starts the game.
 | `TeenPatch_Survey.pas` | Read-only survey: sizes the gore, outfits, smoking, perks and dialogue jobs | `TeenSurvey_summary.txt` (**counts only, spoiler-free**) + `TeenSurvey_*.csv` detail files (**spoilers**: move to `spoilers/scans/` unopened). Changes nothing |
 
 ## How to run (on the PC, through MO2's Teen profile)
+
+**On build days, use the build runner** (`scripts/build/teen_build.py`, `docs/13-build-day.md`): it
+copies each script's inputs into `Edit Scripts`, tells you which script to run when, and checks
+its output. The steps below are the renames, by hand, for reference.
 
 0. **Back up first:** `scripts\windows\Backup-TeenMods.ps1` (copies the Teen Patch and the profile, verified).
 

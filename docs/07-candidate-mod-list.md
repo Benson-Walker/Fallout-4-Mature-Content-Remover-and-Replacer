@@ -86,7 +86,7 @@ Swearing in **voice audio** for two DLCs stays a known gap (subtitles only).
 | M004 | Remove Meat Bag… | On hold: compare with our gore script after the survey |
 | M006 | AnnoyingObjects | Reject for v1: removes dirt, not mature content |
 | M007 | VATS Tweaks | Fallback only |
-| M008 | Fallout 4 Language Filter | Approve: Medium level (mild language kept) if offered |
+| M008 | Fallout 4 Language Filter | Approved: **High** level (decision 19: mild language goes too) |
 | M012 | 2287 - Billboards and Posters | On hold until the image review |
 | M013 | Alternative Magazine Covers | On hold until the image review |
 | M018 | 1st Person No Cinematics or Slowmo VATS | **New.** Approve, the version that keeps slow motion. Replaces M007 |

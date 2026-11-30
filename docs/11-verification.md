@@ -42,7 +42,7 @@ profile, **with** the Teen Patch loaded), then on the helper server:
 
 ```
 python3 scripts/verify/verify_build.py --out spoilers/scans/verify \
-    --export spoilers/scans/TeenText_export.tsv --survey spoilers/scans/survey-after \
+    --export spoilers/scans/TeenText_export_after.tsv --survey spoilers/scans/survey-after \
     --names scripts/fo4edit/teen-patch-names.txt --perks scripts/fo4edit/teen-patch-perks.txt \
     --smoking scripts/fo4edit/teen-patch-smoking.txt --outfits scripts/fo4edit/teen-patch-outfits.txt \
     --gore scripts/fo4edit/teen-patch-gore.txt --gore-manual <manual-look ids> --gore-report <blank_report.csv> \

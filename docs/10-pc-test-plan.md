@@ -16,7 +16,7 @@ it myself once the tunnel (step 7) is up, and you only need to keep the tunnel o
 | 8 | FO4Edit through MO2: first load (builds its reference info) | You | 5 min | 5-15 min | "Background Loader: finished" |
 | 9 | Survey script | You (🔌 if FO4Edit runs headless) | 2 min | 10-30 min | `TeenSurvey_summary.txt` has non-zero gore counts |
 | 10 | Alcohol/tobacco list → names fixed → rename → save `TeenPatch.esp` | You + me | 15 min | 2 min | Every name matched; nothing NOT FOUND |
-| 11 | Text export | You / 🔌 | 2 min | 10-30 min | `TeenText_export.tsv` written |
+| 11 | Text export | You / 🔌 | 2 min | 10-30 min | `TeenText_export_before.tsv` written (mode "before") |
 | 12 | Scanner (runs on the helper server) | Me | — | 1-5 min | `summary.txt` counts; mute plan written |
 | 13 | Voice tools: Python, xWMAEncode (DirectX SDK), BSArch | You | 20-30 min | — | Each runs (version/help text) |
 | 14 | Unpack the voice archives | 🔌 | 2 min | 10-20 min | Voice folder full of `.fuz` files (a few GB) |
@@ -33,6 +33,7 @@ it myself once the tunnel (step 7) is up, and you only need to keep the tunnel o
 | 23 | Pre-launch check catches problems: switch off one mod in MO2, run the check: must say **BLOCKED**; switch it back: must pass | 🔌 | 5 min | 2 min | Blocks on the change, passes after |
 | 24 | After each build: fresh text export + survey, then `verify_build.py` (helper server); `voicemute.py --check` on the PC | 🔌 | 2 min | 15-40 min | `verify_summary.txt` RESULT: PASS; every mute window silent |
 | 25 | Final gate A: generate the remaining list + confidence report (`make_reports.py`, helper server) | Me | — | 1 min | Verdict READY FOR YOUR DECISION; you read both |
+| 26 | Build runner: `teen_build.py --list`, then a full run (`docs/13-build-day.md`) | You + 🔌 | the FO4Edit steps | 1-2 h | Every step OK or listed as skipped; ends with the reports |
 | 21 | Baseline verify (after set-up and after every stage) | 🔌 | 1 min | 15-45 min | **UNCHANGED** |
 
 **Roughly:** 3-4 hours of your hands-on time, plus 3-6 hours of the PC working on its

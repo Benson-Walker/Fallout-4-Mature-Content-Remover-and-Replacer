@@ -1,0 +1,45 @@
+name: Something slipped through
+description: Mature content that's still in the game with the tool installed. Spoiler-free, please.
+labels: ["slipped-through"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Please keep this **spoiler-free**: say what *kind* of thing it is and what *kind* of
+        place, not what happens in the story. If exact details are needed, put them in the last box,
+        which is folded away by default.
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of content?
+      options: [Strong language, Mild language, Slur, Sexual or suggestive, Gore, Blood, Revealing clothing, Unclothed body, Drug use talk, Smoking, Video or animation, Loading screen, Other]
+    validations: {required: true}
+  - type: dropdown
+    id: where
+    attributes:
+      label: Base game or add-on?
+      options: [Base game, Wasteland Workshop, Contraptions Workshop, Vault-Tec Workshop, Automatron, Far Harbor, Nuka-World, Creation Club, Not sure]
+    validations: {required: true}
+  - type: dropdown
+    id: place
+    attributes:
+      label: What kind of place?
+      options: [A spoken line, A dialogue choice, A subtitle, A terminal, A note / book / holotape, An item name, A placed object or decoration, Clothing, A perk card, A video, A loading screen, Combat effects, Other]
+    validations: {required: true}
+  - type: dropdown
+    id: severity
+    attributes:
+      label: How bad?
+      options: [Clearly above Teen (e.g. strong swearing, gore, sexual content), Borderline, Mild]
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Tool version / commit
+      placeholder: e.g. 2026-12-10 or a commit id
+  - type: textarea
+    id: details
+    attributes:
+      label: Exact details (optional, may contain spoilers)
+      description: Record names or ids from FO4Edit help most. This box is shown folded.
+      render: text

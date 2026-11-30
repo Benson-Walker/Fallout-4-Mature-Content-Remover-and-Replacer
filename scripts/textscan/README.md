@@ -3,9 +3,9 @@
 Finds mature content in the game's text and plans the voice mutes (decision 10).
 Runs on any machine with Python 3.8+ (here: the helper server), so the text never has to be read on the gaming PC.
 
-1. On the PC, FO4Edit: `scripts/fo4edit/TeenPatch_ExportText.pas` → `TeenText_export.tsv`
+1. On the PC, FO4Edit: `scripts/fo4edit/TeenPatch_ExportText.pas` → `TeenText_export_before.tsv`
    (mature material: it goes to `spoilers/scans/` unopened).
-2. Here: `python3 -I scripts/textscan/textscan.py spoilers/scans/TeenText_export.tsv`
+2. Here: `python3 -I scripts/textscan/textscan.py spoilers/scans/TeenText_export_before.tsv`
 3. Results in `spoilers/scans/`:
    - `summary.txt`: **counts only, spoiler-free** (the only one meant for you)
    - `hits.csv`: every match with its line

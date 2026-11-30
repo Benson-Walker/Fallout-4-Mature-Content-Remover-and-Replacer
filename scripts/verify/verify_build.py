@@ -5,7 +5,7 @@ Reads only outputs: a text export and a survey taken AFTER the build (FO4Edit, w
 whole Teen profile loaded), the lists the scripts used, and the tools' own reports. Give
 whichever inputs exist; each enables its checks. Runs on the helper server.
 
-  python3 verify_build.py --out DIR [--export TeenText_export.tsv] [--survey DIR]
+  python3 verify_build.py --out DIR [--export TeenText_export_after.tsv] [--survey DIR]
       [--names teen-patch-names.txt] [--perks teen-patch-perks.txt]
       [--smoking teen-patch-smoking.txt] [--outfits teen-patch-outfits.txt]
       [--gore teen-patch-gore.txt] [--gore-manual ids.txt] [--gore-report blank_report.csv]

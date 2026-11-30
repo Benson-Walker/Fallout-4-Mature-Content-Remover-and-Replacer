@@ -74,7 +74,7 @@ standard · `✗` still present (see notes) · `F` flagged/accepted · `n/a`.
 - [ ] Names: NPCs, items, weapons, locations, settlement objects
 - [ ] Terminals, holotapes, notes, magazines
 - [ ] Loading-screen text, perk descriptions, perk animations (the Pip-Boy perk cards)
-- [ ] Graffiti and sign textures (base + each DLC archive)
+- [ ] Graffiti and sign textures (base + each DLC archive): image review (`Export-ReviewImages.ps1 -Match 'graffiti|sign|decal'`); any with Tier 1 words → material made invisible (`gore_blank.py`)
 - [ ] Player dialogue options (the player's own voiced lines and sarcastic options)
 
 ### Graphic visual content (V5, S4, T3)

@@ -1,0 +1,22 @@
+{
+  "mo2": "C:\\Modding\\MO2",
+  "profile": "Teen Conversion",
+  "fo4edit_edit_scripts": "C:\\Modding\\Tools\\FO4Edit\\Edit Scripts",
+  "python": "python",
+
+  "voices_dir": "C:\\Modding\\work\\voices",
+  "xwma": "C:\\Modding\\Tools\\xWMAEncode.exe",
+  "voice_overrides": ["C:\\Modding\\MO2\\mods\\Fallout 4 Language Filter"],
+
+  "materials_dir": "C:\\Modding\\work\\materials",
+  "meshes_dir": "C:\\Modding\\work\\meshes",
+  "gore_materials": "C:\\Modding\\fo4-teen-conversion\\spoilers\\scans\\gore-materials.txt",
+  "gore_meshes": "C:\\Modding\\fo4-teen-conversion\\spoilers\\scans\\gore-meshes.txt",
+  "gore_manual": "",
+
+  "undergarment_png_dir": "C:\\Modding\\work\\undergarment-png",
+  "texconv": "C:\\Modding\\Tools\\texconv.exe",
+
+  "default_perk_clip": "C:\\Modding\\work\\interface\\Interface\\Components\\VaultBoys\\Perks\\PerkClip_Default.swf",
+  "perk_clip_names": ""
+}

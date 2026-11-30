@@ -44,7 +44,7 @@ much as possible and keep every change reversible. Rules that keep it that way:
 
 The Stock Game copy below stays as the option if a second SSD is added.
 
-**Recommended: Stock Game copy.** Copy the whole game folder (for example
+**Not chosen (kept as an option): Stock Game copy.** Copy the whole game folder (for example
 `D:\Modding\FO4-Teen\Stock Game\`) and point the mod manager at that copy. The
 original folder and its saves are then never touched: no root files, no
 Creation Kit writes, no updates changing it. The cost is disk space: the size
@@ -115,9 +115,10 @@ Paths (Steam/Proton):
 - Saves / INIs: `<prefix>/drive_c/users/steamuser/Documents/My Games/Fallout4/`
 - Load order: `<prefix>/drive_c/users/steamuser/AppData/Local/Fallout4/plugins.txt`
 
-## Decisions still open
+## Decided
 
-- [ ] Platform: Windows / Linux
-- [ ] Mod manager: MO2 (recommended on both) / other
-- [ ] Isolation: Stock Game copy (recommended) / in place
-- [ ] Update handling: updates off + Stock Game / downgrade tool (⚠) / stay current
+- Platform: **Windows** (decision 5). The Linux scripts stay in the repo.
+- Mod manager: **MO2**, portable instance.
+- Isolation: **in place** with MO2's virtual file system (decision 7).
+- Updates: Steam set to "only update when I launch it"; the game is only ever started through
+  the pre-launch check (decision 17).

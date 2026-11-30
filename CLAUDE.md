@@ -31,13 +31,24 @@ reduced from M toward a comfortable T. Read `README.md`, `docs/workflow.md` and
   system; saves and INIs are profile-specific; the baseline manifest is checked every stage.
   **Never clean official masters in place** with FO4Edit; clean copies kept as an MO2 mod.
 - Gore settings `bDisableAllGore=1` and `bBloodSplatterEnabled=0` go in the
-  **Teen profile's** INI only, never the original.
+  **Teen profile's** INI only, never the original. (The stat-video setting is NOT used: 24.)
+- `spoilers/` and `docs/remote-access.md` are never pushed (public repo).
 - Anything added through the in-game Creations menu stays out of the Teen profile until audited.
 
 ## Where things are
 
 - Candidate mods and gaps: `docs/07-candidate-mod-list.md`; inventory: `inventory/mods.csv`.
-- Planned custom "Teen Patch" (FO4Edit scripts): chem renames, addiction off,
-  drunk effects off, romance/Cannibal perks off, flirt options hidden, modest outfits,
-  DLC subtitle swearing, gore decorations (art swap + disabling refs that aren't precombined).
+- Teen Patch (FO4Edit scripts, `scripts/fo4edit/`): alcohol/tobacco renames (chems and
+  ALL addiction and drunk effects KEPT: decisions 8-9), subtitles + all other text with
+  Tier 1 words as `--` (mild language too: 19), flirt/romance hidden, Cannibal stripped and
+  locked as "Impossible Antics" (16), Bloody Mess unchanged (15), smoking off, outfits
+  swapped, gore props off, white undergarments for unclothed bodies (20), loading-screen
+  models removed (21).
+- Separate mods built by the Python tools: Teen Voice Mutes, Teen Gore Blanks, Teen
+  Undergarments, Teen Blank Art (stat videos Strength/Endurance/Luck, thumbs-up perk art: 23-25).
+- Story videos and cutscenes are KEPT unless a person the player chooses fails them (22).
+- Tolerance (18): Tier 1 must be gone; Tier 2 a few leftovers OK. Version 1 = base game +
+  3 workshop add-ons (13); Automatron/Far Harbor/Nuka-World are not installed until v2/v3.
+- After every build: `scripts/verify/verify_build.py`, then `scripts/report/make_reports.py`.
+  Always `git pull --rebase` before pushing (the player edits on GitHub too).
 - Scripts: `scripts/windows/` (PowerShell 5.1, ASCII only), `scripts/linux/` (Python).

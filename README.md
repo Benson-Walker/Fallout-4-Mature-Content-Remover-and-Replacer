@@ -31,7 +31,7 @@ Use with Mod Organizer 2!
 
   | Part | State |
   |---|---|
-  | Text scanner, voice muting, gore material blanking, white undergarments, image review, blank art, build verifier, report generator (Python) | Built; **68 tests passing** on sample data and a real Fallout 4 material file |
+  | Text scanner, voice muting, gore material blanking, white undergarments, image review, blank art, build verifier, report generator, build runner (Python) | Built; **75 tests passing** on sample data and a real Fallout 4 material file |
   | Teen Patch scripts (FO4Edit): renames, subtitles, other text, hidden dialogue, perks, smoking, outfits, gore, undergarments, loading screens, survey, text export | Written and structure-checked; first real run on a Windows PC |
   | Windows scripts (PowerShell): inspection, backups, baseline, profile settings, image export, pre-launch check | Written and reviewed; first real run on a Windows PC |
 
@@ -68,7 +68,8 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
  3. REVIEW                 images (gore materials, posters, clothing, video and
                            perk-card frames) become numbered contact sheets; the
                            findings become the scripts' lists
- 4. BUILD                  FO4Edit scripts -> TeenPatch.esp
+ 4. BUILD                  (steps 1-7 are run in order by scripts/build/teen_build.py)
+                           FO4Edit scripts -> TeenPatch.esp
                            voicemute.py    -> Teen Voice Mutes
                            gore_blank.py   -> Teen Gore Blanks
                            build_undergarments.py -> Teen Undergarments
@@ -99,7 +100,7 @@ Organizer 2, so switching a piece off in MO2 brings the original back.
   session, and `Backup-TeenMods.ps1` copies the Teen Patch, the other Teen mods and the profile
   before each build session. The scripts only ever add to `TeenPatch.esp` (never recreate or
   wipe it), and the patch can be rebuilt from the scripts and lists in this repo.
-- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 68 tests, passing). After every build, `scripts/verify/verify_build.py` checks each change independently (`docs/11-verification.md`). The FO4Edit and
+- **Tests:** the Python tools have test suites (`test_*.py` in each tool's folder; 75 tests, passing). After every build, `scripts/verify/verify_build.py` checks each change independently (`docs/11-verification.md`). The FO4Edit and
   PowerShell scripts get tested on the first Windows run (`docs/10-pc-test-plan.md`).
 
 ### What it can't do
@@ -155,6 +156,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 | `docs/07-candidate-mod-list.md` | Researched candidate mods + gaps (nothing approved yet) |
 | `docs/08-release-plan.md` | Version 1 (base game + workshops), then the add-ons |
 | `docs/09-pc-setup-guide.md` | New PC → ready Teen profile, step by step, game never started |
+| `docs/13-build-day.md` | Build day in one command (`scripts/build/teen_build.py`) |
 | `docs/12-pre-launch-reports.md` | The remaining list + confidence report read before the first launch (generated) |
 | `docs/11-verification.md` | How each piece is proven to work (tests → PC checks → in game), with a log |
 | `docs/10-pc-test-plan.md` | Every check on the PC, who runs it, rough times |
@@ -175,6 +177,7 @@ Target platform: **Windows**, with the scripts also available for **Linux
 | `scripts/gore/` | Makes gore materials invisible (reaches gore inside merged meshes), as a separate mod |
 | `scripts/blankart/` | Blank videos and perk-card animations for anything failing the review |
 | `scripts/undergarments/` | White undergarments for unclothed bodies, as a separate mod |
+| `scripts/build/` | The build runner: every build step in order, stopping at the first problem |
 | `scripts/report/` | Generates the remaining list and the confidence report |
 | `scripts/verify/` | Checks independently that every change landed (fresh export + survey after the build) |
 | `scripts/imagereview/` | Contact sheets (numbered thumbnails) for reviewing textures and video frames |

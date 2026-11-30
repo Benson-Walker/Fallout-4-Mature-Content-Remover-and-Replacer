@@ -13,3 +13,6 @@ environment/*
 spoilers/
 docs/remote-access.md
 __pycache__/
+
+# Local build settings (paths on the PC)
+scripts/build/build-config.json
